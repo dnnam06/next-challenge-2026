@@ -1,0 +1,36 @@
+# Next Challenge 2026–2027 — Portfolio & Risk Analysis
+
+Personal project for the **NextWise Next Challenge** (student virtual stock-market competition, Euronext, 05/10/2026 → 09/04/2027, €50,000 virtual capital).
+
+## Objective
+Build and manage a diversified, low-risk equity portfolio that scores well on the contest's quantitative criteria
+(gross performance, Sharpe ratio, HHI, line & sector diversification, diversification ratio, UCITS 5/10/40 rule).
+
+## Method
+1. **Universe analysis** – daily Euronext closes for the 40 CAC 40 constituents (Jan–Sep 2026): return, volatility, beta, drawdown, correlation.
+2. **Allocation tests** – equal weight, inverse volatility, minimum variance, maximum Sharpe; in-sample vs out-of-sample (fit Jan–Jun, test Jul–Sep).
+3. **Portfolio construction** – minimum-variance stock selection + world / Europe equity ETFs + euro government bond ETF; 4 lines at ~9% and 13 lines at ~4.5% to respect UCITS 5/10/40.
+4. **Live tracking** – transactions log, weights, rule checks, rebalancing signals, performance log.
+
+## Repository structure
+| Path | Content |
+|---|---|
+| `data/prices/` | Daily closing prices (CSV, Euronext, corporate-action adjusted, not dividend-adjusted) |
+| `data/portfolio/transactions.csv` | Executed orders (Buy / Sell / Free shares) |
+| `data/portfolio/performance_log.csv` | Portfolio value vs CAC 40 at each review |
+| `excel/` | Analysis workbooks (formula-driven) |
+| `scripts/` | Python scripts that rebuild the workbooks (`openpyxl`, `pandas`, `numpy`, `scipy`) |
+| `journal/` | Decision log — one file per review, written by me |
+
+## Reproduce
+```bash
+pip install -r requirements.txt
+python scripts/build_cac40_analysis.py      # run from the repository root
+```
+
+## Status (16/10/2026)
+20 lines (17 stocks, 3 ETFs), all contest rules satisfied. See `excel/03_Live_Tracker.xlsx`.
+
+## Disclaimer
+Educational project in a simulated competition — not investment advice.
+Price data: Euronext Live (live.euronext.com).

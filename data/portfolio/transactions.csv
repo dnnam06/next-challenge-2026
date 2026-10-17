@@ -1,0 +1,26 @@
+date,ticker,side,quantity,price,note
+2026-10-16,IEGA,Buy,21,105.19,dates approximate
+2026-10-16,CA.PA,Buy,135,16.45,dates approximate
+2026-10-16,CS.PA,Buy,52,43.01,dates approximate
+2026-10-16,ML.PA,Buy,66,33.99,dates approximate
+2026-10-16,HO.PA,Buy,10,227.8,dates approximate
+2026-10-16,ENGI.PA,Buy,95,23.59,dates approximate
+2026-10-16,BN.PA,Buy,37,60.82,dates approximate
+2026-10-16,CAP.PA,Buy,19,117.95,dates approximate
+2026-10-16,LR.PA,Buy,16,130.0,dates approximate
+2026-10-16,ACA.PA,Buy,143,15.85,dates approximate
+2026-10-16,SAN.PA,Buy,31,72.31,dates approximate
+2026-10-16,ORA.PA,Buy,155,14.38,dates approximate
+2026-10-16,ENX.PA,Buy,13,168.5,dates approximate
+2026-10-16,TTE.PA,Buy,56,80.92,dates approximate
+2026-10-16,AI.PA,Buy,26,170.96,dates approximate
+2026-10-16,ETZ,Buy,212,21.02,dates approximate
+2026-10-16,WPEA,Buy,625,7.13,dates approximate
+2026-10-05,TTE.PA,Free,1,77.58,dates approximate
+2026-10-05,THEP.PA,Free,1,65.0,dates approximate
+2026-10-05,GLE.PA,Free,1,62.5,dates approximate
+2026-10-05,ORA.PA,Free,1,14.23,dates approximate
+2026-10-05,OR.PA,Free,1,374.05,dates approximate
+2026-10-05,ENX.PA,Free,1,161.7,dates approximate
+2026-10-05,ENGI.PA,Free,1,22.71,dates approximate
+2026-10-05,AI.PA,Free,1,167.94,dates approximate
