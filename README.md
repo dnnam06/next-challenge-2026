@@ -11,6 +11,7 @@ Build and manage a diversified, low-risk equity portfolio that scores well on th
 2. **Allocation tests** – equal weight, inverse volatility, minimum variance, maximum Sharpe; in-sample vs out-of-sample (fit Jan–Jun, test Jul–Sep).
 3. **Portfolio construction** – minimum-variance stock selection + world / Europe equity ETFs + euro government bond ETF; 4 lines at ~9% and 13 lines at ~4.5% to respect UCITS 5/10/40.
 4. **Live tracking** – transactions log, weights, rule checks, rebalancing signals, performance log.
+5. **Review vs alternatives** – actual portfolio compared with minimum-variance and equal-weight versions; 6-month outlook from CAPM + analyst consensus targets (`excel/05_Actual_Portfolio_Risk_Analysis.xlsx`).
 
 ## Repository structure
 | Path | Content |
