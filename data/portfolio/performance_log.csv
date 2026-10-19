@@ -1,3 +1,3 @@
 date,portfolio_value_eur,cac40_close,note
-2026-10-16,51286.90,7956.70,estimated from Euronext closes
-2026-10-18,51291.37,7956.70,NextWise value for portfolio and estimated value from Euronext closes for CAC40
+2026-10-16,51291.37,7956.70,estimate from Euronext closes (NextWise basis start value 50945.71)
+2026-10-19,50903.65,7868.05,NextWise value after Unilever purchase
