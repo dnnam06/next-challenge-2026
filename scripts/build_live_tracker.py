@@ -38,11 +38,14 @@ H=[("Air Liquide","AI.PA","Stock","Industrial Gases",173.16,0.09),
 ("L'Oréal","OR.PA","Stock","Cosmetics / Consumer Goods",407.40,None),
 ("Société Générale","GLE.PA","Stock","Banking",64.47,None),
 ("Thermador Groupe","THEP.PA","Stock","Distribution (Plumbing/Heating)",63.20,None),
+("Unilever","UNA","Stock","Consumer Staples (Home & Personal Care, NL/UK)",58.36,0.045),
 ]
 TX=[("IEGA","Buy",21,105.19),("CA.PA","Buy",135,16.45),("CS.PA","Buy",52,43.01),("ML.PA","Buy",66,33.99),("HO.PA","Buy",10,227.8),("ENGI.PA","Buy",95,23.59),
 ("BN.PA","Buy",37,60.82),("CAP.PA","Buy",19,117.95),("LR.PA","Buy",16,130.0),("ACA.PA","Buy",143,15.85),("SAN.PA","Buy",31,72.31),("ORA.PA","Buy",155,14.38),
 ("ENX.PA","Buy",13,168.5),("TTE.PA","Buy",56,80.92),("AI.PA","Buy",26,170.96),("ETZ","Buy",212,21.02),("WPEA","Buy",625,7.13),
-("TTE.PA","Free",1,77.58),("THEP.PA","Free",1,65.0),("GLE.PA","Free",1,62.5),("ORA.PA","Free",1,14.23),("OR.PA","Free",1,374.05),("ENX.PA","Free",1,161.7),("ENGI.PA","Free",1,22.71),("AI.PA","Free",1,167.94)]
+("TTE.PA","Free",1,77.58),("THEP.PA","Free",1,65.0),("GLE.PA","Free",1,62.5),("ORA.PA","Free",1,14.23),("OR.PA","Free",1,374.05),("ENX.PA","Free",1,161.7),("ENGI.PA","Free",1,22.71),("AI.PA","Free",1,167.94),
+("UNA","Buy",38,58.36,dt.datetime(2026,10,19),"Euronext Amsterdam, limit order filled 19/10/2026"),
+("CASH","Cash",1,4.47,dt.datetime(2026,10,19),"Reconciliation to NextWise cash €970.22 (rounding of execution prices)")]
 N=len(H); EXTRA=4; NR=N+EXTRA   # 4 empty rows for new lines (e.g. IEGA / Veolia)
 CAP=50000; TXN=300; LOG=150
 wb=openpyxl.Workbook(); wb.remove(wb.active)
@@ -59,7 +62,7 @@ rows=[
 ("4 · Performance Log","Add one row per review date: the total portfolio value shown on NextWise and the CAC 40 close. Return, volatility, Sharpe, max drawdown, beta and tracking error update automatically."),
 ("5 · Dashboard","One-page summary: value, P&L, return vs CAC 40, rule status, alerts, best/worst lines, charts."),
 ("Colour code","Blue text on green/yellow = inputs you edit · black = formulas · red/green cell highlights = alerts / OK."),
-("Prices pre-filled","Euronext official closes of 16/10/2026 (live.euronext.com). Cash is estimated as €50,000 − purchases (free shares assumed not to use cash); check it against NextWise. Return vs €50,000 includes the value of the free shares."),
+("Prices pre-filled","Euronext official closes of 16/10/2026 (live.euronext.com); Unilever at its execution price (19/10). Cash = €50,000 − purchases + a reconciliation row so that it matches NextWise (€970.22 on 19/10). Return uses the NextWise basis: €50,000 + free shares at grant value (Holdings › Starting value)."),
 ("Not investment advice","Educational tool for a simulated competition."),
 ]
 for i,(a,b) in enumerate(rows,start=2):
@@ -74,16 +77,17 @@ wt=wb.create_sheet("Transactions"); wl=wb.create_sheet("Performance Log")
 # ---------- Transactions
 wt.sheet_properties.tabColor="00B050"
 hdr(wt,1,["Date","Ticker","Side (Buy/Sell/Free)","Quantity","Execution price (€)","Amount (€)","Signed cash flow (€)","Note"])
-dv=DataValidation(type="list",formula1='"Buy,Sell,Free"',allow_blank=True); wt.add_data_validation(dv); dv.add(f"C2:C{TXN+1}")
-for i,(tk,sd,q,p) in enumerate(TX):
+dv=DataValidation(type="list",formula1='"Buy,Sell,Free,Cash"',allow_blank=True); wt.add_data_validation(dv); dv.add(f"C2:C{TXN+1}")
+for i,t in enumerate(TX):
+    tk,sd,q,p=t[:4]
     r=i+2
-    c=wt.cell(r,1,dt.datetime(2026,10,16) if sd=="Buy" else dt.datetime(2026,10,5)); c.number_format="dd/mm/yyyy"; inp(c)
+    c=wt.cell(r,1,t[4] if len(t)>4 else (dt.datetime(2026,10,16) if sd=="Buy" else dt.datetime(2026,10,5))); c.number_format="dd/mm/yyyy"; inp(c)
     for col,v in [(2,tk),(3,sd),(4,q),(5,p)]: c=wt.cell(r,col,v); inp(c)
     wt.cell(r,5).number_format='#,##0.000'
-    wt.cell(r,8,"Purchase reported 16/10/2026 (date approximate)" if sd=="Buy" else "Free share granted by the contest (no cash impact; date approximate)").font=F(i=True,color="7F7F7F")
+    wt.cell(r,8,t[5] if len(t)>5 else ("Purchase reported 16/10/2026 (date approximate)" if sd=="Buy" else "Free share granted by the contest (no cash impact; date approximate)")).font=F(i=True,color="7F7F7F")
 for r in range(2,TXN+2):
     wt.cell(r,6,f'=IF(D{r}="","",D{r}*E{r})').number_format='#,##0.00'
-    wt.cell(r,7,f'=IF(D{r}="","",IF(C{r}="Sell",1,IF(C{r}="Free",0,-1))*F{r})').number_format='#,##0.00;[Red]-#,##0.00'
+    wt.cell(r,7,f'=IF(D{r}="","",IF(OR(C{r}="Sell",C{r}="Cash"),1,IF(C{r}="Free",0,-1))*F{r})').number_format='#,##0.00;[Red]-#,##0.00'
     if r>len(TX)+1:
         for col in range(1,6): inp(wt.cell(r,col))
         wt.cell(r,1).number_format="dd/mm/yyyy"; wt.cell(r,5).number_format='#,##0.000'
@@ -118,7 +122,8 @@ for i in range(NR):
 R1=NR+2
 lab=[(R1,"TOTAL INVESTED",f"=SUM(H2:H{NR+1})",f"=SUM(I2:I{NR+1})",f"=SUM(J2:J{NR+1})"),
      (R1+1,"CASH (capital − buys + sells)",f"=Settings_Capital+SUM(Transactions!G2:G{TXN+1})",None,None),
-     (R1+2,"TOTAL PORTFOLIO",f"=H{R1}+H{R1+1}",None,f"=H{R1+2}-Settings_Capital")]
+     (R1+2,"TOTAL PORTFOLIO",f"=H{R1}+H{R1+1}",None,f"=H{R1+2}-H{R1+3}"),
+     (R1+3,"STARTING VALUE (NextWise basis: capital + free shares at grant value)",f'=Settings_Capital+SUMIFS(Transactions!F2:F{TXN+1},Transactions!C2:C{TXN+1},"Free")',None,None)]
 for r,a,hv,iv,jv in lab:
     wh.cell(r,1,a)
     wh.cell(r,8,hv).number_format='#,##0.00'
@@ -126,7 +131,7 @@ for r,a,hv,iv,jv in lab:
     if jv: wh.cell(r,10,jv).number_format='#,##0.00;[Red]-#,##0.00'
     for col in range(1,17): wh.cell(r,col).font=F(b=True); wh.cell(r,col).fill=PatternFill("solid",fgColor=GREEN)
 wh.cell(R1+1,12,f"=H{R1+1}/H{R1+2}").number_format='0.00%'
-wh.cell(R1+2,11,f"=H{R1+2}/Settings_Capital-1").number_format='0.00%;[Red]-0.00%'
+wh.cell(R1+2,11,f"=H{R1+2}/H{R1+3}-1").number_format='0.00%;[Red]-0.00%'
 assert NR+4==R1+2
 wh.cell(R1+4,1,"Status rules: TRIM if a line >9.8% (UCITS 10%) or a small line (target ≤5%) >4.9%; 'Large line' = counts toward the 40% bucket; 'Top up?' = below 70% of target. Suggested trade = shares to reach target weight (− sell, + buy).").font=F(i=True,color="7F7F7F")
 wh.conditional_formatting.add(f"O2:O{NR+1}",FormulaRule(formula=[f'LEFT(O2,4)="TRIM"'],fill=red))
@@ -173,17 +178,19 @@ W(wq,{"A":40,"B":16,"C":12,"D":11,"E":52}); wq.freeze_panes="A2"
 wl.sheet_properties.tabColor="5B9BD5"
 hdr(wl,1,["Date","Portfolio value (€) – from NextWise","CAC 40 close","Portfolio return (period)","CAC 40 return (period)","Portfolio cumulative","CAC 40 cumulative","Running peak (€)","Drawdown","Excess (cum.)","Note"])
 c=wl.cell(2,1,dt.datetime(2026,10,16)); c.number_format="dd/mm/yyyy"; inp(c)
-c=wl.cell(2,2,51286.90); inp(c); c.number_format='#,##0.00'
+c=wl.cell(2,2,51291.37); inp(c); c.number_format='#,##0.00'
 c=wl.cell(2,3,7956.70); inp(c); c.number_format='#,##0.00'
-wl.cell(2,11,"Computed from 16/10 closes + estimated cash (€50,000 − purchases); replace with NextWise value").font=F(i=True,color="7F7F7F")
+wl.cell(2,11,"Estimate: 16/10 closes + cash before Unilever (€3,187.90)").font=F(i=True,color="7F7F7F")
+c=wl.cell(3,1,dt.datetime(2026,10,19)); c.number_format="dd/mm/yyyy"; c=wl.cell(3,2,50865.54); c.number_format='#,##0.00'; c=wl.cell(3,3,7868.05); c.number_format='#,##0.00'
+wl.cell(3,11,"NextWise value at close 19/10/2026 (after Unilever purchase)").font=F(i=True,color="7F7F7F")
 for r in range(2,LOG+2):
     if r>2:
         for col in (1,2,3): inp(wl.cell(r,col))
         wl.cell(r,1).number_format="dd/mm/yyyy"; wl.cell(r,2).number_format='#,##0.00'; wl.cell(r,3).number_format='#,##0.00'
         wl.cell(r,4,f'=IF(OR(B{r}="",B{r-1}=""),"",B{r}/B{r-1}-1)'); wl.cell(r,5,f'=IF(OR(C{r}="",C{r-1}=""),"",C{r}/C{r-1}-1)')
-    wl.cell(r,6,f'=IF(B{r}="","",B{r}/Settings_Capital-1)')
+    wl.cell(r,6,f'=IF(B{r}="","",B{r}/Settings_Base-1)')
     wl.cell(r,7,f'=IF(C{r}="","",C{r}/$C$2-1)')
-    wl.cell(r,8,f'=IF(B{r}="","",MAX(Settings_Capital,MAX($B$2:B{r})))')
+    wl.cell(r,8,f'=IF(B{r}="","",MAX(Settings_Base,MAX($B$2:B{r})))')
     wl.cell(r,9,f'=IF(B{r}="","",B{r}/H{r}-1)')
     wl.cell(r,10,f'=IF(OR(F{r}="",G{r}=""),"",F{r}-G{r})')
     for col,fm in [(4,'0.00%'),(5,'0.00%'),(6,'0.00%;[Red]-0.00%'),(7,'0.00%;[Red]-0.00%'),(8,'#,##0.00'),(9,'0.00%'),(10,'+0.00%;[Red]-0.00%')]: wl.cell(r,col).number_format=fm
@@ -200,8 +207,8 @@ hdr(wd,1,["NEXT CHALLENGE — LIVE DASHBOARD","Value","Note"])
 db=[
 ("Capital (input)",CAP,'#,##0.00',"Next Challenge individual allocation"),
 ("Current portfolio value (€)",f"=Holdings!H{R1+2}",'#,##0.00',"From Holdings (current prices)"),
-("P&L since start (€)",f"=B3-B2",'#,##0.00;[Red]-#,##0.00',""),
-("Return since start",f"=B3/B2-1",'0.00%;[Red]-0.00%',""),
+("P&L since start (€)",f"=B3-Settings_Base",'#,##0.00;[Red]-#,##0.00',""),
+("Return since start (NextWise basis)",f"=B3/Settings_Base-1",'0.00%;[Red]-0.00%',"Base = capital + free shares (as NextWise)"),
 ("CAC 40 return since first log date",f"=IFERROR(LOOKUP(2,1/('Performance Log'!G2:G{LOG+1}<>\"\"),'Performance Log'!G2:G{LOG+1}),\"\")",'0.00%;[Red]-0.00%',"Performance Log"),
 ("Portfolio return (Performance Log)",f"=IFERROR(LOOKUP(2,1/('Performance Log'!F2:F{LOG+1}<>\"\"),'Performance Log'!F2:F{LOG+1}),\"\")",'0.00%;[Red]-0.00%',"Uses NextWise values you log"),
 ("Max drawdown (log)",f"=IFERROR(MIN('Performance Log'!I2:I{LOG+1}),\"\")",'0.00%',""),
@@ -228,6 +235,7 @@ wd.conditional_formatting.add("B14",FormulaRule(formula=['B14="All OK"'],fill=gr
 wd.conditional_formatting.add("B15",CellIsRule(operator="greaterThan",formula=["0"],fill=red))
 W(wd,{"A":36,"B":20,"C":40}); wd.freeze_panes="A2"
 wb.defined_names["Settings_Capital"]=DefinedName("Settings_Capital",attr_text="Dashboard!$B$2")
+wb.defined_names["Settings_Base"]=DefinedName("Settings_Base",attr_text=f"Holdings!$H${R1+3}")
 pc=PieChart(); pc.title="Allocation (market value)"; pc.height=9; pc.width=13
 pc.add_data(Reference(wh,min_col=8,min_row=1,max_row=N+1),titles_from_data=True); pc.set_categories(Reference(wh,min_col=2,min_row=2,max_row=N+1))
 wd.add_chart(pc,"E2")
