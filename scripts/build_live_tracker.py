@@ -18,34 +18,41 @@ def inp(c,fill=GREEN): c.fill=PatternFill("solid",fgColor=fill); c.font=F(color=
 red=PatternFill("solid",fgColor="F8CBAD"); grn=PatternFill("solid",fgColor="C6EFCE"); yel=PatternFill("solid",fgColor=YEL)
 
 # name, ticker, type, sector, qty, avg price, close 15/10, target weight
-H=[("Air Liquide","AI.PA","Stock","Industrial Gases",173.16,0.09),
-("TotalEnergies","TTE.PA","Stock","Energy",80.71,0.09),
-("iShares MSCI World Swap PEA","WPEA","ETF","Global equities (ETF)",7.153,0.09),
-("BNP Paribas Easy STOXX Europe 600","ETZ","ETF","European equities (ETF)",21.265,0.09),
-("AXA","CS.PA","Stock","Insurance",42.97,0.045),
-("Capgemini","CAP.PA","Stock","IT Services",121.35,0.045),
-("Carrefour","CA.PA","Stock","Food Retail",16.61,0.045),
-("Crédit Agricole","ACA.PA","Stock","Banking",15.715,0.045),
-("Danone","BN.PA","Stock","Food & Beverages",61.56,0.045),
-("Engie","ENGI.PA","Stock","Utilities",23.42,0.045),
-("Euronext","ENX.PA","Stock","Financial Services / Exchanges",167.20,0.045),
-("Legrand","LR.PA","Stock","Electrical Equipment",134.00,0.045),
-("Michelin","ML.PA","Stock","Tyres / Automotive",33.67,0.045),
-("Orange","ORA.PA","Stock","Telecommunications",14.565,0.045),
-("Sanofi","SAN.PA","Stock","Healthcare / Pharmaceuticals",71.94,0.045),
-("Thales","HO.PA","Stock","Aerospace / Defense",234.00,0.045),
-("iShares Core EUR Govt Bond","IEGA","ETF","Euro government bonds (ETF)",105.18,0.045),
-("L'Oréal","OR.PA","Stock","Cosmetics / Consumer Goods",407.40,None),
-("Société Générale","GLE.PA","Stock","Banking",64.47,None),
-("Thermador Groupe","THEP.PA","Stock","Distribution (Plumbing/Heating)",63.20,None),
-("Unilever","UNA","Stock","Consumer Staples (Home & Personal Care, NL/UK)",58.36,0.045),
+H=[
+('Air Liquide', 'AI.PA', 'Stock', 'Industrial Gases', 174.68, 0.09),
+('TotalEnergies', 'TTE.PA', 'Stock', 'Energy', 83.45, 0.09),
+('iShares MSCI World Swap PEA', 'WPEA', 'ETF', 'Global equities (ETF)', 7.118, 0.09),
+('BNP Paribas Easy STOXX Europe 600', 'ETZ', 'ETF', 'European equities (ETF)', 20.975, 0.05),
+('AXA', 'CS.PA', 'Stock', 'Insurance', 41.71, 0.045),
+('Capgemini', 'CAP.PA', 'Stock', 'IT Services', 123.95, 0.045),
+('Crédit Agricole', 'ACA.PA', 'Stock', 'Banking', 14.92, 0.045),
+('Danone', 'BN.PA', 'Stock', 'Food & Beverages', 62.24, 0.045),
+('Engie', 'ENGI.PA', 'Stock', 'Utilities', 22.81, 0.045),
+('Euronext', 'ENX.PA', 'Stock', 'Financial Services / Exchanges', 177.7, 0.045),
+('Legrand', 'LR.PA', 'Stock', 'Electrical Equipment', 124.1, 0.045),
+('Michelin', 'ML.PA', 'Stock', 'Tyres / Automotive', 31.27, 0.045),
+('Orange', 'ORA.PA', 'Stock', 'Telecommunications', 14.205, 0.045),
+('Sanofi', 'SAN.PA', 'Stock', 'Healthcare / Pharmaceuticals', 74.12, 0.045),
+('Thales', 'HO.PA', 'Stock', 'Aerospace / Defense', 228.0, 0.045),
+('iShares Core EUR Govt Bond', 'IEGA', 'ETF', 'Euro government bonds (ETF)', 104.79, 0.045),
+("L'Oréal", 'OR.PA', 'Stock', 'Cosmetics / Consumer Goods', 436.3, 0.025),
+('Unilever', 'UNA', 'Stock', 'Consumer Staples (Home & Personal Care, NL/UK)', 59.02, 0.045),
+('Ahold Delhaize', 'AD', 'Stock', 'Food Retail (US/Benelux)', 33.14, 0.045),
+('Wolters Kluwer', 'WKL', 'Stock', 'Professional Information & Software', 88.18, 0.02),
 ]
 TX=[("IEGA","Buy",21,105.19),("CA.PA","Buy",135,16.45),("CS.PA","Buy",52,43.01),("ML.PA","Buy",66,33.99),("HO.PA","Buy",10,227.8),("ENGI.PA","Buy",95,23.59),
 ("BN.PA","Buy",37,60.82),("CAP.PA","Buy",19,117.95),("LR.PA","Buy",16,130.0),("ACA.PA","Buy",143,15.85),("SAN.PA","Buy",31,72.31),("ORA.PA","Buy",155,14.38),
 ("ENX.PA","Buy",13,168.5),("TTE.PA","Buy",56,80.92),("AI.PA","Buy",26,170.96),("ETZ","Buy",212,21.02),("WPEA","Buy",625,7.13),
 ("TTE.PA","Free",1,77.58),("THEP.PA","Free",1,65.0),("GLE.PA","Free",1,62.5),("ORA.PA","Free",1,14.23),("OR.PA","Free",1,374.05),("ENX.PA","Free",1,161.7),("ENGI.PA","Free",1,22.71),("AI.PA","Free",1,167.94),
 ("UNA","Buy",38,58.36,dt.datetime(2026,10,19),"Euronext Amsterdam, limit order filled 19/10/2026"),
-("CASH","Cash",1,4.47,dt.datetime(2026,10,19),"Reconciliation to NextWise cash €970.22 (rounding of execution prices)")]
+("CASH","Cash",1,4.47,dt.datetime(2026,10,19),"Reconciliation to NextWise cash €970.22 (rounding of execution prices)"),
+("CA.PA","Sell",135,14.01,dt.datetime(2026,10,22),"Profit warning 20/10 (riots in France) → replaced by Ahold Delhaize"),
+("AD","Buy",57,32.49,dt.datetime(2026,10,22),"Euronext Amsterdam; replaces Carrefour (lower beta, mostly US sales)"),
+("ETZ","Sell",95,21.07,dt.datetime(2026,10,22),"Trim ETZ (0.92 correlated with CAC 40) to fund Wolters Kluwer"),
+("GLE.PA","Sell",1,61.08,dt.datetime(2026,10,22),"Odd free share sold for simpler management"),
+("THEP.PA","Sell",1,61.60,dt.datetime(2026,10,23),"Odd free share sold for simpler management"),
+("WKL","Buy",12,86.00,dt.datetime(2026,10,23),"Euronext Amsterdam; half position (~2%), low correlation with portfolio"),
+("OR.PA","Buy",2,429.20,dt.datetime(2026,10,23),"Added after Q3 beat (+7.7% LFL); limit €430 to avoid chasing the gap")]
 N=len(H); EXTRA=4; NR=N+EXTRA   # 4 empty rows for new lines (e.g. IEGA / Veolia)
 CAP=50000; TXN=300; LOG=150
 wb=openpyxl.Workbook(); wb.remove(wb.active)
@@ -62,7 +69,7 @@ rows=[
 ("4 · Performance Log","Add one row per review date: the total portfolio value shown on NextWise and the CAC 40 close. Return, volatility, Sharpe, max drawdown, beta and tracking error update automatically."),
 ("5 · Dashboard","One-page summary: value, P&L, return vs CAC 40, rule status, alerts, best/worst lines, charts."),
 ("Colour code","Blue text on green/yellow = inputs you edit · black = formulas · red/green cell highlights = alerts / OK."),
-("Prices pre-filled","Euronext official closes of 16/10/2026 (live.euronext.com); Unilever at its execution price (19/10). Cash = €50,000 − purchases + a reconciliation row so that it matches NextWise (€970.22 on 19/10). Return uses the NextWise basis: €50,000 + free shares at grant value (Holdings › Starting value)."),
+("Prices pre-filled","Euronext official closes of 23/10/2026 (live.euronext.com). Cash = €50,000 − purchases + sales + a reconciliation row so that it matches NextWise (€1,243.57 on 23/10). Return uses the NextWise basis: €50,000 + free shares at grant value (Holdings › Starting value)."),
 ("Not investment advice","Educational tool for a simulated competition."),
 ]
 for i,(a,b) in enumerate(rows,start=2):
@@ -183,6 +190,8 @@ c=wl.cell(2,3,7956.70); inp(c); c.number_format='#,##0.00'
 wl.cell(2,11,"Estimate: 16/10 closes + cash before Unilever (€3,187.90)").font=F(i=True,color="7F7F7F")
 c=wl.cell(3,1,dt.datetime(2026,10,19)); c.number_format="dd/mm/yyyy"; c=wl.cell(3,2,50865.54); c.number_format='#,##0.00'; c=wl.cell(3,3,7868.05); c.number_format='#,##0.00'
 wl.cell(3,11,"NextWise value at close 19/10/2026 (after Unilever purchase)").font=F(i=True,color="7F7F7F")
+c=wl.cell(4,1,dt.datetime(2026,10,23)); c.number_format="dd/mm/yyyy"; c=wl.cell(4,2,50799.89); c.number_format='#,##0.00'; c=wl.cell(4,3,7782.82); c.number_format='#,##0.00'
+wl.cell(4,11,"NextWise value 23/10/2026 (after Carrefour→Ahold, ETZ→Wolters Kluwer, +2 L'Oréal)").font=F(i=True,color="7F7F7F")
 for r in range(2,LOG+2):
     if r>2:
         for col in (1,2,3): inp(wl.cell(r,col))
@@ -225,7 +234,7 @@ db=[
 ("Cash weight","='Rules Check'!C10",'0.00%',"Target ≈ 3–6%"),
 ("Best line (P&L %)",f"=INDEX(Holdings!A2:A{NR+1},MATCH(MAX(Holdings!K2:K{NR+1}),Holdings!K2:K{NR+1},0))",'@',f"=TEXT(MAX(Holdings!K2:K{NR+1}),\"+0.0%;-0.0%\")"),
 ("Worst line (P&L %)",f"=INDEX(Holdings!A2:A{NR+1},MATCH(MIN(Holdings!K2:K{NR+1}),Holdings!K2:K{NR+1},0))",'@',f"=TEXT(MIN(Holdings!K2:K{NR+1}),\"+0.0%;-0.0%\")"),
-("Ex-ante risk (Jan–Sep 2026 data)","8.6% vol · β 0.45",'@',"Static estimate from the analysis, 16/10/2026"),
+("Ex-ante risk (Jan–Sep 2026 data)","8.7% vol · β 0.40",'@',"Static estimate from the analysis, 23/10/2026"),
 ]
 for i,(a,v,fm,n) in enumerate(db,start=2):
     wd.cell(i,1,a).font=F(b=True,color=NAVY); c=wd.cell(i,2,v); c.number_format=fm; c.alignment=Alignment(horizontal="right"); c.font=F()

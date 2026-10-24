@@ -25,3 +25,10 @@ date,ticker,side,quantity,price,note
 2026-10-05,ENGI.PA,Free,1,22.71,dates approximate
 2026-10-05,AI.PA,Free,1,167.94,dates approximate
 2026-10-19,UNA,Buy,38,58.36,Euronext Amsterdam (limit order)
+2026-10-22,CA.PA,Sell,135,14.01,profit warning (riots in France); replaced by Ahold Delhaize
+2026-10-22,AD,Buy,57,32.49,Euronext Amsterdam; replaces Carrefour
+2026-10-22,ETZ,Sell,95,21.07,trim to fund Wolters Kluwer
+2026-10-22,GLE.PA,Sell,1,61.08,odd free share sold
+2026-10-23,THEP.PA,Sell,1,61.60,odd free share sold
+2026-10-23,WKL,Buy,12,86.00,Euronext Amsterdam; half position
+2026-10-23,OR.PA,Buy,2,429.20,added after Q3 beat; limit order

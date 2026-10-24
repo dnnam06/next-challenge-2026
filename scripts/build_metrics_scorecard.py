@@ -20,29 +20,30 @@ def sec_fill(ws,r,text):
     c=ws.cell(r,1,text); c.font=F(b=True,color="FFFFFF"); c.fill=PatternFill("solid",fgColor="5B9BD5")
     for col in range(2,8): ws.cell(r,col).fill=PatternFill("solid",fgColor="5B9BD5")
 
-# name, datakey, ticker, type, sector, qty, avg cost, of which free, price 16/10
-H=[("Air Liquide","AI","AI.PA","Stock","Industrial Gases",27,170.8481,1,173.16),
-("TotalEnergies","TTE","TTE.PA","Stock","Energy",57,80.8614,1,80.71),
-("iShares MSCI World Swap PEA","WPEA","WPEA","ETF","Global equities (ETF)",625,7.13,0,7.153),
-("BNP Paribas Easy STOXX Europe 600","ETZ","ETZ","ETF","European equities (ETF)",212,21.02,0,21.265),
-("AXA","CS","CS.PA","Stock","Insurance",52,43.01,0,42.97),
-("Capgemini","CAP","CAP.PA","Stock","IT Services",19,117.95,0,121.35),
-("Carrefour","CA","CA.PA","Stock","Food Retail",135,16.45,0,16.61),
-("Crédit Agricole","ACA","ACA.PA","Stock","Banking",143,15.85,0,15.715),
-("Danone","BN","BN.PA","Stock","Food & Beverages",37,60.82,0,61.56),
-("Engie","ENGI","ENGI.PA","Stock","Utilities",96,23.5808,1,23.42),
-("Euronext","ENX","ENX.PA","Stock","Financial Services / Exchanges",14,168.0143,1,167.20),
-("Legrand","LR","LR.PA","Stock","Electrical Equipment",16,130.00,0,134.00),
-("Michelin","ML","ML.PA","Stock","Tyres / Automotive",66,33.99,0,33.67),
-("Orange","ORA","ORA.PA","Stock","Telecommunications",156,14.379,1,14.565),
-("Sanofi","SAN","SAN.PA","Stock","Healthcare / Pharmaceuticals",31,72.31,0,71.94),
-("Thales","HO","HO.PA","Stock","Aerospace / Defense",10,227.80,0,234.00),
-("iShares Core EUR Govt Bond","IEGA","IEGA","ETF","Euro government bonds (ETF)",21,105.19,0,105.18),
-("L'Oréal","OR","OR.PA","Stock","Cosmetics / Consumer Goods",1,374.05,1,407.40),
-("Société Générale","GLE","GLE.PA","Stock","Banking",1,62.50,1,64.47),
-("Thermador Groupe","THEP","THEP.PA","Stock","Distribution (Plumbing/Heating)",1,65.00,1,63.20),
+# name, datakey, ticker, type, sector, qty, avg cost, of which free, price 23/10
+H=[
+('Air Liquide', 'AI', 'AI.PA', 'Stock', 'Industrial Gases', 27, 170.8481, 1, 174.68),
+('TotalEnergies', 'TTE', 'TTE.PA', 'Stock', 'Energy', 57, 80.8614, 1, 83.45),
+('iShares MSCI World Swap PEA', 'WPEA', 'WPEA', 'ETF', 'Global equities (ETF)', 625, 7.13, 0, 7.118),
+('BNP Paribas Easy STOXX Europe 600', 'ETZ', 'ETZ', 'ETF', 'European equities (ETF)', 117, 21.02, 0, 20.975),
+('AXA', 'CS', 'CS.PA', 'Stock', 'Insurance', 52, 43.01, 0, 41.71),
+('Capgemini', 'CAP', 'CAP.PA', 'Stock', 'IT Services', 19, 117.95, 0, 123.95),
+('Crédit Agricole', 'ACA', 'ACA.PA', 'Stock', 'Banking', 143, 15.85, 0, 14.92),
+('Danone', 'BN', 'BN.PA', 'Stock', 'Food & Beverages', 37, 60.82, 0, 62.24),
+('Engie', 'ENGI', 'ENGI.PA', 'Stock', 'Utilities', 96, 23.5808, 1, 22.81),
+('Euronext', 'ENX', 'ENX.PA', 'Stock', 'Financial Services / Exchanges', 14, 168.0143, 1, 177.7),
+('Legrand', 'LR', 'LR.PA', 'Stock', 'Electrical Equipment', 16, 130.0, 0, 124.1),
+('Michelin', 'ML', 'ML.PA', 'Stock', 'Tyres / Automotive', 66, 33.99, 0, 31.27),
+('Orange', 'ORA', 'ORA.PA', 'Stock', 'Telecommunications', 156, 14.379, 1, 14.205),
+('Sanofi', 'SAN', 'SAN.PA', 'Stock', 'Healthcare / Pharmaceuticals', 31, 72.31, 0, 74.12),
+('Thales', 'HO', 'HO.PA', 'Stock', 'Aerospace / Defense', 10, 227.8, 0, 228.0),
+('iShares Core EUR Govt Bond', 'IEGA', 'IEGA', 'ETF', 'Euro government bonds (ETF)', 21, 105.19, 0, 104.79),
+("L'Oréal", 'OR', 'OR.PA', 'Stock', 'Cosmetics / Consumer Goods', 3, 410.8167, 1, 436.3),
+('Unilever', 'UNA', 'UNA.AS', 'Stock', 'Consumer Staples (Home & Personal Care, NL/UK)', 38, 58.36, 0, 59.02),
+('Ahold Delhaize', 'AD', 'AD.AS', 'Stock', 'Food Retail (US/Benelux)', 57, 32.49, 0, 33.14),
+('Wolters Kluwer', 'WKL', 'WKL.AS', 'Stock', 'Professional Information & Software', 12, 86.0, 0, 88.18),
 ]
-N=len(H); CAP=50000; CASH=3183.43
+N=len(H); CAP=50000; CASH=1243.57
 def load(k):
     rows=[[f"{d[8:10]}/{d[5:7]}",c] for d,c in (l.strip().split(',') for l in open(f'data/prices/{k}.csv').readlines()[1:] if l.strip())]
     return [(dt.datetime(2026,int(r[0][3:5]),int(r[0][:2])),float(r[1])) for r in rows]
@@ -59,11 +60,11 @@ dp=wb.create_sheet("Daily Prices"); dr=wb.create_sheet("Daily Returns"); co=wb.c
 # ---------- Start Here
 ws0.sheet_properties.tabColor="5B9BD5"
 ws0.merge_cells("A1:B1"); ws0["A1"]="NEXT CHALLENGE — PORTFOLIO METRICS (all contest indicators)"; ws0["A1"].font=F(b=True,color="FFFFFF",size=13); ws0["A1"].fill=HF
-rows=[("Purpose","Computes every quantitative indicator named in the Next Challenge rules (gross performance, Sharpe, HHI, line & sector diversification, diversification ratio, UCITS 5/10/40) plus supporting risk metrics, for the ACTUAL portfolio held on 16/10/2026."),
+rows=[("Purpose","Computes every quantitative indicator named in the Next Challenge rules (gross performance, Sharpe, HHI, line & sector diversification, diversification ratio, UCITS 5/10/40) plus supporting risk metrics, for the ACTUAL portfolio held on 23/10/2026."),
 ("Two kinds of numbers","LIVE = from current holdings and prices (performance, weights, HHI, rules).  PRO-FORMA = the current weights applied to Jan–Sep 2026 daily returns (191 sessions) to estimate risk: volatility, Sharpe, beta, drawdown, VaR, diversification ratio. Pro-forma is an estimate of how this portfolio behaves, not its realised track record."),
 ("Inputs","Holdings: quantity, average cost, free-share count, current price (green) · Contest Scorecard: capital, cash, CAC 40 reference levels, risk-free rate (yellow). Update prices before each monthly ranking."),
 ("Scores /5","The rules do NOT publish weights or point scales. The 'Indicative score' column uses thresholds chosen for illustration (shown next to each metric) to highlight strengths and weaknesses. Real points may differ."),
-("Data","Euronext official closes (live.euronext.com), corporate-action adjusted, not dividend-adjusted, retrieved 16/10/2026. Cash estimated as €50,000 − purchases (free shares assumed cash-neutral) — check against NextWise."),
+("Data","Euronext official closes (live.euronext.com), corporate-action adjusted, not dividend-adjusted, retrieved 24/10/2026; current prices = closes of 23/10/2026. Cash = €1,243.57 from executed orders (matches NextWise total €50,799.89)."),
 ("Not investment advice","Educational analysis for a simulated competition.")]
 for i,(a,b) in enumerate(rows,start=2):
     ws0.cell(i,1,a).font=F(b=True,color=NAVY); ws0.cell(i,1).fill=PatternFill("solid",fgColor=LBL); ws0.cell(i,1).alignment=Alignment(vertical="top")
@@ -87,7 +88,7 @@ for i,h in enumerate(H):
 TR=N+2
 wh.cell(TR,1,"TOTAL INVESTED"); wh.cell(TR,9,f"=SUM(I2:I{N+1})").number_format='#,##0.00'; wh.cell(TR,10,f"=SUM(J2:J{N+1})").number_format='#,##0.00'
 wh.cell(TR,11,f"=SUM(K2:K{N+1})").number_format='#,##0.00;[Red]-#,##0.00'; wh.cell(TR,13,f"=SUM(M2:M{N+1})").number_format='0.00%'
-wh.cell(TR+1,1,"Value of free shares at grant (€)"); wh.cell(TR+1,10,f"=SUMPRODUCT(G2:G{N+1},F2:F{N+1})").number_format='#,##0.00'
+wh.cell(TR+1,1,"Value of free shares at grant (€) — fixed: 8 free shares granted 05/10 (some since sold)"); wh.cell(TR+1,10,945.71).number_format='#,##0.00'
 for col in range(1,15): wh.cell(TR,col).font=F(b=True); wh.cell(TR,col).fill=PatternFill("solid",fgColor=GREEN)
 wh.conditional_formatting.add(f"M2:M{N+1}",CellIsRule(operator="greaterThan",formula=["0.098"],fill=red))
 wh.conditional_formatting.add(f"M2:M{N+1}",CellIsRule(operator="between",formula=["0.049","0.05"],fill=yel))
@@ -201,13 +202,13 @@ se.add_chart(pc,"F2")
 
 # ---------- Contest Scorecard
 sc.sheet_properties.tabColor=NAVY
-sc.merge_cells("A1:G1"); sc["A1"]="CONTEST SCORECARD — actual portfolio, prices of 16/10/2026"; sc["A1"].font=F(b=True,color="FFFFFF",size=12); sc["A1"].fill=HF
+sc.merge_cells("A1:G1"); sc["A1"]="CONTEST SCORECARD — actual portfolio, close of 23/10/2026"; sc["A1"].font=F(b=True,color="FFFFFF",size=12); sc["A1"].fill=HF
 hdr(sc,2,["Metric","How it is computed","Value","Indicative score /5","Thresholds used for the score (illustrative)","Comment",""])
 r=3; sec_fill(sc,r,"INPUTS")
 inputs=[("Capital (€)","Next Challenge individual allocation",CAP,'#,##0.00'),
-("Cash (€)","From NextWise (estimate: €50,000 − purchases)",CASH,'#,##0.00'),
+("Cash (€)","From executed orders, 23/10/2026",CASH,'#,##0.00'),
 ("CAC 40 at contest start (05/10/2026 open)","Euronext",7847.91,'#,##0.00'),
-("CAC 40 now (16/10/2026 close)","Euronext",7956.70,'#,##0.00')]
+("CAC 40 now (23/10/2026 close)","Euronext",7782.82,'#,##0.00')]
 # rows: 4 capital,5 cash,6,7 -> but C7 used as total in Holdings; restructure: put total at C7
 # Use explicit layout
 layout={}
@@ -229,8 +230,8 @@ def block(title): rows_spec.append(("__",title))
 def m(metric,how,formula,fm,score=None,thr="",comment="",key=None): rows_spec.append((metric,how,formula,fm,score,thr,comment,key))
 block("1 · GROSS PERFORMANCE (live)")
 m("Total portfolio value (€)","Σ quantity × current price + cash",f"=Holdings!I{TR}+SC_Cash",'#,##0.00',key="TOT")
-m("Gross return vs capital","Total value ÷ €50,000 − 1 (includes free shares)","=TOT/SC_Capital-1",'0.00%;[Red]-0.00%')
-m("Return excluding free shares","(Total − value of free shares at grant) ÷ €50,000 − 1",f"=(TOT-Holdings!J{TR+1})/SC_Capital-1",'0.00%;[Red]-0.00%')
+m("Gross return (NextWise basis)","Total value ÷ (€50,000 + free shares at grant value) − 1 — NextWise counts free shares as starting capital",f"=TOT/(SC_Capital+Holdings!J{TR+1})-1",'0.00%;[Red]-0.00%')
+m("Return vs €50,000 only","Total value ÷ €50,000 − 1 (treats free shares as gains; NOT the NextWise figure)","=TOT/SC_Capital-1",'0.00%;[Red]-0.00%')
 m("CAC 40 return since contest start","CAC now ÷ CAC at 05/10 − 1",f"=C{CAC1}/C{CAC0}-1",'0.00%;[Red]-0.00%')
 m("Excess return vs CAC 40","Gross return − CAC 40 return","=GR-CR",'+0.00%;[Red]-0.00%',hi((-0.02,0,0.01,0.03)),"≥+3% → 5 · ≥+1% → 4 · ≥0 → 3 · ≥−2% → 2","Only 2 days invested: not meaningful yet",key=None)
 block("2 · RISK-ADJUSTED PERFORMANCE (pro-forma, current weights on Jan–Sep 2026)")
@@ -269,7 +270,7 @@ for spec in rows_spec:
     if spec[0]=="__":
         sec_fill(sc,r,spec[1]); r+=1; continue
     metric,how,formula,fm,score,thr,comment,key=spec
-    if metric=="Gross return vs capital": keyrow["GR"]=r
+    if metric=="Gross return (NextWise basis)": keyrow["GR"]=r
     if metric=="CAC 40 return since contest start": keyrow["CR"]=r
     if key: keyrow[key]=r
     sc.cell(r,1,metric).font=F(b=True,color=NAVY); sc.cell(r,2,how).font=F(color="404040"); sc.cell(r,2).alignment=Alignment(wrap_text=True)

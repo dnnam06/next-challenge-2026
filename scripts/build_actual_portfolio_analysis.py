@@ -5,29 +5,30 @@ from openpyxl.formatting.rule import ColorScaleRule, CellIsRule, FormulaRule
 from openpyxl.chart import LineChart, Reference, BarChart, PieChart
 from openpyxl.workbook.defined_name import DefinedName
 
-# name, key, ticker, type, sector, qty, avg cost, price 16/10, minvar weight
-H=[("Air Liquide","AI","AI.PA","Stock","Industrial Gases",27,170.8481,173.16,0.050),
-("TotalEnergies","TTE","TTE.PA","Stock","Energy",57,80.8614,80.71,0.095),
-("iShares MSCI World Swap PEA","WPEA","WPEA","ETF","Global equities (ETF)",625,7.13,7.153,0.095),
-("BNP Paribas Easy STOXX Europe 600","ETZ","ETZ","ETF","European equities (ETF)",212,21.02,21.265,0.050),
-("AXA","CS","CS.PA","Stock","Insurance",52,43.01,42.97,0.034),
-("Capgemini","CAP","CAP.PA","Stock","IT Services",19,117.95,121.35,0.035),
-("Carrefour","CA","CA.PA","Stock","Food Retail",135,16.45,16.61,0.035),
-("Crédit Agricole","ACA","ACA.PA","Stock","Banking",143,15.85,15.715,0.034),
-("Danone","BN","BN.PA","Stock","Food & Beverages",37,60.82,61.56,0.040),
-("Engie","ENGI","ENGI.PA","Stock","Utilities",96,23.5808,23.42,0.010),
-("Euronext","ENX","ENX.PA","Stock","Financial Services / Exchanges",14,168.0143,167.20,0.095),
-("Legrand","LR","LR.PA","Stock","Electrical Equipment",16,130.00,134.00,0.041),
-("Michelin","ML","ML.PA","Stock","Tyres / Automotive",66,33.99,33.67,0.023),
-("Orange","ORA","ORA.PA","Stock","Telecommunications",156,14.379,14.565,0.050),
-("Sanofi","SAN","SAN.PA","Stock","Healthcare / Pharmaceuticals",31,72.31,71.94,0.050),
-("Thales","HO","HO.PA","Stock","Aerospace / Defense",10,227.80,234.00,0.034),
-("iShares Core EUR Govt Bond","IEGA","IEGA","ETF","Euro government bonds (ETF)",21,105.19,105.18,0.095),
-("L'Oréal","OR","OR.PA","Stock","Cosmetics / Consumer Goods",1,374.05,407.40,0.035),
-("Société Générale","GLE","GLE.PA","Stock","Banking",1,62.50,64.47,0.000),
-("Thermador Groupe","THEP","THEP.PA","Stock","Distribution (Plumbing/Heating)",1,65.00,63.20,0.050),
+# name, key, ticker, type, sector, qty, avg cost, price 23/10, minvar weight
+H=[
+('Air Liquide', 'AI', 'AI.PA', 'Stock', 'Industrial Gases', 27, 170.8481, 174.68, 0.05),
+('TotalEnergies', 'TTE', 'TTE.PA', 'Stock', 'Energy', 57, 80.8614, 83.45, 0.095),
+('iShares MSCI World Swap PEA', 'WPEA', 'WPEA', 'ETF', 'Global equities (ETF)', 625, 7.13, 7.118, 0.095),
+('BNP Paribas Easy STOXX Europe 600', 'ETZ', 'ETZ', 'ETF', 'European equities (ETF)', 117, 21.02, 20.975, 0.05),
+('AXA', 'CS', 'CS.PA', 'Stock', 'Insurance', 52, 43.01, 41.71, 0.032),
+('Capgemini', 'CAP', 'CAP.PA', 'Stock', 'IT Services', 19, 117.95, 123.95, 0.019),
+('Crédit Agricole', 'ACA', 'ACA.PA', 'Stock', 'Banking', 143, 15.85, 14.92, 0.048),
+('Danone', 'BN', 'BN.PA', 'Stock', 'Food & Beverages', 37, 60.82, 62.24, 0.026),
+('Engie', 'ENGI', 'ENGI.PA', 'Stock', 'Utilities', 96, 23.5808, 22.81, 0.017),
+('Euronext', 'ENX', 'ENX.PA', 'Stock', 'Financial Services / Exchanges', 14, 168.0143, 177.7, 0.095),
+('Legrand', 'LR', 'LR.PA', 'Stock', 'Electrical Equipment', 16, 130.0, 124.1, 0.05),
+('Michelin', 'ML', 'ML.PA', 'Stock', 'Tyres / Automotive', 66, 33.99, 31.27, 0.029),
+('Orange', 'ORA', 'ORA.PA', 'Stock', 'Telecommunications', 156, 14.379, 14.205, 0.05),
+('Sanofi', 'SAN', 'SAN.PA', 'Stock', 'Healthcare / Pharmaceuticals', 31, 72.31, 74.12, 0.04),
+('Thales', 'HO', 'HO.PA', 'Stock', 'Aerospace / Defense', 10, 227.8, 228.0, 0.03),
+('iShares Core EUR Govt Bond', 'IEGA', 'IEGA', 'ETF', 'Euro government bonds (ETF)', 21, 105.19, 104.79, 0.095),
+("L'Oréal", 'OR', 'OR.PA', 'Stock', 'Cosmetics / Consumer Goods', 3, 410.8167, 436.3, 0.015),
+('Unilever', 'UNA', 'UNA.AS', 'Stock', 'Consumer Staples (Home & Personal Care, NL/UK)', 38, 58.36, 59.02, 0.05),
+('Ahold Delhaize', 'AD', 'AD.AS', 'Stock', 'Food Retail (US/Benelux)', 57, 32.49, 33.14, 0.038),
+('Wolters Kluwer', 'WKL', 'WKL.AS', 'Stock', 'Professional Information & Software', 12, 86.0, 88.18, 0.026),
 ]
-N=len(H); CAP=50000; CASH_LIVE=3183.43
+N=len(H); CAP=50000; CASH_LIVE=1243.57; LIVE_BASE=50000+945.71  # NextWise: free shares count as starting capital
 TOT_LIVE=sum(h[5]*h[7] for h in H)+CASH_LIVE
 def load(k):
     rows=[[f"{d[8:10]}/{d[5:7]}",c] for d,c in (l.strip().split(',') for l in open(f'data/prices/{k}.csv').readlines()[1:] if l.strip())]
@@ -56,10 +57,10 @@ def nm(n,ref): wb.defined_names[n]=DefinedName(n,attr_text=ref)
 # ---------- Start Here (same structure as template)
 ws=S["Start Here"]; ws.sheet_properties.tabColor="5B9BD5"
 ws.merge_cells("A1:B1"); ws["A1"]="NEXT CHALLENGE — PORTFOLIO & RISK ANALYSIS (actual portfolio, 20 lines)"; ws["A1"].font=F(b=True,color="FFFFFF",size=13); ws["A1"].fill=HF
-rows=[("Project objective",f"Analyze my actual Next Challenge portfolio (16/10/2026: 17 stocks + 3 ETFs). Back-test: the SAME weights applied to a hypothetical €50,000 bought on 02/01/2026 and held to 30/09/2026 ({T} sessions). Forward view: expected 6-month return to the contest end (09/04/2027)."),
-("Important","Back-test weights = market-value weights of the real portfolio on 16/10/2026 (cash ≈ 6.2%). It shows how THIS allocation would have behaved; it is not the realised track record (positions were opened on 15–16/10/2026)."),
+rows=[("Project objective",f"Analyze my actual Next Challenge portfolio (23/10/2026: 17 stocks + 3 ETFs, after the 19–23/10 trades). Back-test: the SAME weights applied to a hypothetical €50,000 bought on 02/01/2026 and held to 30/09/2026 ({T} sessions). Forward view: expected 6-month return to the contest end (09/04/2027)."),
+("Important","Back-test weights = market-value weights of the real portfolio on 23/10/2026 (cash ≈ 2.4%). It shows how THIS allocation would have behaved; it is not the realised track record (positions were opened between 15/10 and 23/10/2026)."),
 ("Step 1 — Holdings","Target budget per line = €50,000 × actual weight. Entry price links to 02/01/2026 in Daily Prices; whole-share quantities and residual cash calculate automatically."),
-("Step 2 — Daily Prices","Euronext official closes for the 20 lines (B:U) and the CAC 40 (V). Holidays excluded (01/01, 03/04, 06/04)."),
+("Step 2 — Daily Prices","Euronext official closes for the 20 lines and the CAC 40 (last column). Holidays excluded (01/01, 03/04, 06/04)."),
 ("Step 3 — Daily Returns","Simple daily returns; first row blank."),
 ("Step 4 — Portfolio","Buy-and-hold: fixed whole shares × close + cash (MMULT)."),
 ("Step 5 — Risk Analysis","Return, volatility, max drawdown, beta, Sharpe, tracking error, VaR, diversification ratio, HHI."),
@@ -84,7 +85,7 @@ for i,h in enumerate(H):
     wh.cell(r,5,f"=IFERROR('Daily Prices'!{PC[i]}2,\"\")").number_format='#,##0.000'
     wh.cell(r,6,f'=IFERROR(INT(D{r}/E{r}),"")'); wh.cell(r,7,f'=IFERROR(E{r}*F{r},"")').number_format='#,##0.00'
     wh.cell(r,8,f'=IFERROR(D{r}-G{r},"")').number_format='#,##0.00'; wh.cell(r,9,f'=IFERROR(G{r}/Settings_Capital,"")').number_format='0.00%'
-    wh.cell(r,10,"Free share (contest grant)" if h[1] in ("GLE","THEP") else "")
+    wh.cell(r,10,"1 free share + 2 bought 23/10" if h[1]=="OR" else {"UNA":"Bought 19/10/2026 (Amsterdam)","AD":"Bought 22/10/2026 (Amsterdam), replaces Carrefour","WKL":"Bought 23/10/2026 (Amsterdam), funded by 95 ETZ"}.get(h[1],""))
 TR=N+2
 wh.cell(TR,1,"TOTAL")
 for cc,f,fm in [(4,f"=SUM(D2:D{N+1})",'#,##0.00'),(7,f"=SUM(G2:G{N+1})",'#,##0.00'),(8,f"=SUM(H2:H{N+1})",'#,##0.00'),(9,f"=SUM(I2:I{N+1})",'0.00%')]:
@@ -194,13 +195,14 @@ for i,h in enumerate(H):
 LT=N+2
 wl.cell(LT,1,"TOTAL INVESTED"); wl.cell(LT,8,f"=SUM(H2:H{N+1})").number_format='#,##0.00'; wl.cell(LT,9,f"=SUM(I2:I{N+1})").number_format='#,##0.00;[Red]-#,##0.00'
 wl.cell(LT+1,1,"CASH (from NextWise)"); c=wl.cell(LT+1,8,CASH_LIVE); inp(c,YEL); c.number_format='#,##0.00'; wl.cell(LT+1,10,f"=H{LT+1}/Live_Total").number_format='0.00%'
-wl.cell(LT+2,1,"TOTAL PORTFOLIO"); wl.cell(LT+2,8,f"=H{LT}+H{LT+1}").number_format='#,##0.00'; wl.cell(LT+2,11,f"=H{LT+2}/Settings_Capital-1").number_format='0.00%;[Red]-0.00%'
+wl.cell(LT+2,1,"TOTAL PORTFOLIO"); wl.cell(LT+2,8,f"=H{LT}+H{LT+1}").number_format='#,##0.00'; wl.cell(LT+3,1,"STARTING VALUE (NextWise basis: €50,000 + free shares at grant value)"); c=wl.cell(LT+3,8,LIVE_BASE); inp(c,YEL); c.number_format='#,##0.00'
+wl.cell(LT+2,11,f"=H{LT+2}/H{LT+3}-1").number_format='0.00%;[Red]-0.00%'
 for rr in (LT,LT+1,LT+2):
     for cc in range(1,13): wl.cell(rr,cc).font=F(b=True); wl.cell(rr,cc).fill=PatternFill("solid",fgColor=GREEN)
-wl.cell(LT+4,1,"Prices: Euronext close 16/10/2026. Cash estimated (€50,000 − purchases; free shares cash-neutral) — overwrite with NextWise figure.").font=F(i=True,color="7F7F7F")
+wl.cell(LT+5,1,"Prices: Euronext closes 23/10/2026. Cash = €1,243.57 (from executed orders, reconciled to NextWise). NextWise total on 23/10 = €50,799.89 (−0.29%). Update prices (col F) to refresh.").font=F(i=True,color="7F7F7F")
 wl.conditional_formatting.add(f"L2:L{N+1}",FormulaRule(formula=['LEFT(L2,4)="TRIM"'],fill=red)); wl.conditional_formatting.add(f"L2:L{N+1}",FormulaRule(formula=['L2="OK"'],fill=grn))
 W(wl,{"A":34,"B":10,"C":7,"D":28,"E":9,"F":12,"G":13,"H":14,"I":11,"J":12,"K":9,"L":16}); wl.freeze_panes="C2"
-nm("Live_Total",f"'Live Positions'!$H${LT+2}")
+nm("Live_Total",f"'Live Positions'!$H${LT+2}"); nm("Live_Base",f"'Live Positions'!$H${LT+3}")
 
 # ---------- Rules Check
 wq=S["Rules Check"]; wq.sheet_properties.tabColor="C00000"
@@ -254,18 +256,18 @@ W(wa,{"A":44,"B":18,"C":60}); wa.freeze_panes="A2"
 # ---------- Forward Outlook
 fo=S["Forward Outlook"]; fo.sheet_properties.tabColor="7030A0"
 fo.merge_cells("A1:M1"); fo["A1"]="FORWARD OUTLOOK — expected return to contest end (09/04/2027) and 3-portfolio comparison"; fo["A1"].font=F(b=True,color="FFFFFF",size=12); fo["A1"].fill=HF
-fo["A2"]="Horizon (years)"; c=fo["B2"]; c.value=0.48; inp(c,YEL); c.number_format='0.00'; fo["C2"]="16/10/2026 → 09/04/2027 ≈ 0.48 year"
+fo["A2"]="Horizon (years)"; c=fo["B2"]; c.value=0.46; inp(c,YEL); c.number_format='0.00'; fo["C2"]="23/10/2026 → 09/04/2027 ≈ 0.46 year"
 fo["A3"]="Equity risk premium (annual)"; c=fo["B3"]; c.value=0.055; inp(c,YEL); c.number_format='0.0%'; fo["C3"]="Assumption for Method 1 (CAPM)"
 fo["A4"]="Risk-free rate (annual)"; fo["B4"]="=Settings_RF"; fo["B4"].number_format='0.00%'
 for r in (2,3,4): fo.cell(r,1).font=F(b=True,color=NAVY); fo.cell(r,3).font=F(i=True,color="7F7F7F")
-hdr(fo,6,["Company / ETF","Ticker","Price 16/10 (€)","Beta (hist.)","Method 1a: CAPM E[r] (horizon)","Method 1b: my own estimate (horizon, optional)","Method 2: analyst avg. target price (12m)","Method 2: implied E[r] (horizon)","Combined E[r] (avg. of methods)","Expected price 09/04/2027","Hist. vol (annual)","Weight A: current","Weight B: min-variance","Weight C: equal-weight","Method 2 source"])
+hdr(fo,6,["Company / ETF","Ticker","Price 23/10 (€)","Beta (hist.)","Method 1a: CAPM E[r] (horizon)","Method 1b: my own estimate (horizon, optional)","Method 2: analyst avg. target price (12m)","Method 2: implied E[r] (horizon)","Combined E[r] (avg. of methods)","Expected price 09/04/2027","Hist. vol (annual)","Weight A: current","Weight B: min-variance","Weight C: equal-weight","Method 2 source"])
 FR0=7
 TGT={"AI":(198.18,"Zonebourse 16/10/26 · 20 analysts · Buy"),"TTE":(88.26,"Zonebourse 16/10/26 · 22 an. · Accumulate · USD target 98.26 vs 89.86 → +9.35% applied to EUR price"),
 "CS":(52.15,"Zonebourse 16/10/26 · 18 an. · Buy"),"CAP":(141.98,"Zonebourse 16/10/26 · 17 an. · Buy"),"CA":(16.87,"Zonebourse 16/10/26 · 15 an. · Accumulate"),
 "ACA":(21.00,"Zonebourse 16/10/26 · 17 an. · Accumulate"),"BN":(78.52,"Zonebourse 16/10/26 · 22 an. · Accumulate"),"ENGI":(30.54,"Zonebourse 16/10/26 · 19 an. · Buy"),
 "ENX":(167.94,"Zonebourse (page 09/10/26) · 17 an. · Accumulate"),"LR":(169.22,"Zonebourse 16/10/26 · 18 an. · Accumulate"),"ML":(35.61,"Zonebourse 15–16/10/26 · 14 an. · Accumulate"),
 "ORA":(18.99,"Zonebourse 16/10/26 · 16 an. · Accumulate"),"SAN":(93.35,"Zonebourse 16/10/26 · 25 an. · Accumulate"),"HO":(293.61,"Zonebourse 16/10/26 · 18 an. · Accumulate"),
-"OR":(418.00,"Zonebourse 16/10/26 · 24 an. · Accumulate"),"GLE":(89.41,"Zonebourse (page 09/10/26) · 20 an. · Accumulate"),"THEP":(92.67,"Zonebourse 16/10/26 · only 3 an. · Buy")}
+"OR":(418.00,"Zonebourse 16/10/26 · 24 an. · Accumulate"),"GLE":(89.41,"Zonebourse (page 09/10/26) · 20 an. · Accumulate"),"THEP":(92.67,"Zonebourse 16/10/26 · only 3 an. · Buy"),"UNA":(61.42,"MarketScreener (mid-Oct 2026) · 15 an. · Outperform · Q3 results 28/10/26"),"AD":(37.77,"Zonebourse 21/10/26 · 19 an. · Accumulate · Q3 04/11/26"),"WKL":(100.00,"JPMorgan (19/10) & Bernstein (07/10) targets, not a full consensus · results ~04/11/26")}
 for i,h in enumerate(H):
     r=FR0+i
     fo.cell(r,1,h[0]); fo.cell(r,2,h[2])
@@ -340,9 +342,9 @@ db=[("Initial capital (€)","='Risk Analysis'!B2",'#,##0.00',"Back-test assumpt
 ("Annualized Sharpe ratio","='Risk Analysis'!B10",'0.00',"Uses risk-free rate input"),
 ("Diversification ratio","='Risk Analysis'!B20",'0.00',"Contest metric"),
 ("Daily prices complete?",f"=IF(COUNT('Daily Prices'!B2:{PCL}{LR_})=COUNT('Daily Prices'!A2:A{LR_})*{N},\"Complete\",\"Incomplete\")",'@',f"All {N} lines × {T} sessions"),
-("— LIVE (16/10/2026) —",None,'@',""),
+("— LIVE (23/10/2026 close) —",None,'@',""),
 ("Live portfolio value (€)","=Live_Total",'#,##0.00',"Live Positions"),
-("Live return vs €50,000","=Live_Total/Settings_Capital-1",'0.00%',"Includes free shares"),
+("Live return (NextWise basis)","=Live_Total/Live_Base-1",'0.00%',"Base = €50,000 + free shares at grant value"),
 ("Rules status (contest + UCITS)",f"=IF(COUNTIF('Rules Check'!D2:D8,\"BREACH\")=0,\"All OK\",\"Check Rules\")",'@',"Rules Check"),
 ("— FORWARD (to 09/04/2027) —",None,'@',""),
 ("Expected return – current portfolio","='Forward Outlook'!R7",'0.00%',"Forward Outlook (assumption-based)"),

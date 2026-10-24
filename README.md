@@ -30,9 +30,11 @@ python scripts/build_cac40_analysis.py      # run from the repository root
 python scripts/build_actual_portfolio_analysis.py   # risk analysis + forward outlook of the actual portfolio
 ```
 
-## Status (16/10/2026)
-20 lines (17 stocks, 3 ETFs), all contest rules satisfied. See `excel/03_Live_Tracker.xlsx`.
-Risk analysis of the actual portfolio and 6-month outlook (CAPM + analyst consensus 16/10/2026): `excel/05_Actual_Portfolio_Risk_Analysis.xlsx`.
+## Status (23/10/2026)
+NextWise value €50,799.89 (−0.29% vs start incl. free shares) vs CAC 40 −0.83% since 05/10.
+20 lines (17 stocks, 3 ETFs), all contest rules satisfied (largest line 9.4%, Σ lines >5% = 27%).
+Week of 19–23/10: Carrefour → Ahold Delhaize (profit warning, France-specific risk), trimmed ETZ → Wolters Kluwer, sold odd free shares (Société Générale, Thermador), added L'Oréal after its Q3 beat, bought Unilever.
+See `excel/03_Live_Tracker.xlsx` and `excel/05_Actual_Portfolio_Risk_Analysis.xlsx`.
 
 ## Disclaimer
 Educational project in a simulated competition — not investment advice.
