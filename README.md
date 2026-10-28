@@ -18,7 +18,9 @@ Build and manage a diversified, low-risk equity portfolio that scores well on th
 |---|---|
 | `data/prices/` | Daily closing prices (CSV, Euronext, corporate-action adjusted, not dividend-adjusted) |
 | `data/portfolio/transactions.csv` | Executed orders (Buy / Sell / Free shares) |
+| `data/portfolio/holdings.csv` | Current lines: shares, average cost, last price, sector, role |
 | `data/portfolio/performance_log.csv` | Portfolio value vs CAC 40 at each review |
+| `app.py` | Streamlit dashboard built from the files above |
 | `excel/` | Analysis workbooks (formula-driven) |
 | `scripts/` | Python scripts that rebuild the workbooks (`openpyxl`, `pandas`, `numpy`, `scipy`) |
 | `journal/` | Decision log — one file per review, written by me |
@@ -29,6 +31,16 @@ pip install -r requirements.txt
 python scripts/build_cac40_analysis.py      # run from the repository root
 python scripts/build_actual_portfolio_analysis.py   # risk analysis + forward outlook of the actual portfolio
 ```
+
+## Live dashboard (Streamlit)
+`app.py` turns the CSV files into an interactive dashboard: account value, performance vs CAC 40 (base 100),
+cumulative performance, contest-rule checks, holdings, transactions, risk measures and allocation.
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
+To update it, edit `data/portfolio/performance_log.csv` (one row per NextWise value) and `data/portfolio/holdings.csv`
+(shares, average cost, last price). The page recalculates everything else.
 
 ## Status (23/10/2026)
 NextWise value €50,799.89 (−0.29% vs start incl. free shares) vs CAC 40 −0.83% since 05/10.
