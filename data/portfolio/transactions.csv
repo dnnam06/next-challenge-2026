@@ -32,3 +32,6 @@ date,ticker,side,quantity,price,note
 2026-10-23,THEP.PA,Sell,1,61.60,odd free share sold
 2026-10-23,WKL,Buy,12,86.00,Euronext Amsterdam; half position
 2026-10-23,OR.PA,Buy,2,429.20,added after Q3 beat; limit order
+2026-10-29,IEGA,Sell,21,105.31,euro govt bonds -> money market
+2026-10-29,CSH,Buy,19,114.82,Amundi EUR Overnight Return (FR0010510800); replaces IEGA
+2026-10-30,SRG,Buy,205,6.12,Euronext Milan; 21st line (Snam)

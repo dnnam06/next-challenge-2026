@@ -39,6 +39,8 @@ H=[
 ('Unilever', 'UNA', 'Stock', 'Consumer Staples (Home & Personal Care, NL/UK)', 59.02, 0.045),
 ('Ahold Delhaize', 'AD', 'Stock', 'Food Retail (US/Benelux)', 33.14, 0.045),
 ('Wolters Kluwer', 'WKL', 'Stock', 'Professional Information & Software', 88.18, 0.02),
+('Amundi EUR Overnight Return', 'CSH', 'ETF', 'Money market (ETF)', 114.82, 0.043),
+('Snam', 'SRG', 'Stock', 'Gas infrastructure (Italy)', 6.12, 0.025),
 ]
 TX=[("IEGA","Buy",21,105.19),("CA.PA","Buy",135,16.45),("CS.PA","Buy",52,43.01),("ML.PA","Buy",66,33.99),("HO.PA","Buy",10,227.8),("ENGI.PA","Buy",95,23.59),
 ("BN.PA","Buy",37,60.82),("CAP.PA","Buy",19,117.95),("LR.PA","Buy",16,130.0),("ACA.PA","Buy",143,15.85),("SAN.PA","Buy",31,72.31),("ORA.PA","Buy",155,14.38),
@@ -52,7 +54,10 @@ TX=[("IEGA","Buy",21,105.19),("CA.PA","Buy",135,16.45),("CS.PA","Buy",52,43.01),
 ("GLE.PA","Sell",1,61.08,dt.datetime(2026,10,22),"Odd free share sold for simpler management"),
 ("THEP.PA","Sell",1,61.60,dt.datetime(2026,10,23),"Odd free share sold for simpler management"),
 ("WKL","Buy",12,86.00,dt.datetime(2026,10,23),"Euronext Amsterdam; half position (~2%), low correlation with portfolio"),
-("OR.PA","Buy",2,429.20,dt.datetime(2026,10,23),"Added after Q3 beat (+7.7% LFL); limit €430 to avoid chasing the gap")]
+("OR.PA","Buy",2,429.20,dt.datetime(2026,10,23),"Added after Q3 beat (+7.7% LFL); limit €430 to avoid chasing the gap"),
+("IEGA","Sell",21,105.31,dt.datetime(2026,10,29),"Euro govt bonds → money market (ECB may still hike; duration risk)"),
+("CSH","Buy",19,114.82,dt.datetime(2026,10,29),"Amundi EUR Overnight Return (FR0010510800), replaces IEGA"),
+("SRG","Buy",205,6.12,dt.datetime(2026,10,30),"Euronext Milan; 21st line, regulated gas infrastructure, low beta, outside France")]
 N=len(H); EXTRA=4; NR=N+EXTRA   # 4 empty rows for new lines (e.g. IEGA / Veolia)
 CAP=50000; TXN=300; LOG=150
 wb=openpyxl.Workbook(); wb.remove(wb.active)
@@ -192,6 +197,9 @@ c=wl.cell(3,1,dt.datetime(2026,10,19)); c.number_format="dd/mm/yyyy"; c=wl.cell(
 wl.cell(3,11,"NextWise value at close 19/10/2026 (after Unilever purchase)").font=F(i=True,color="7F7F7F")
 c=wl.cell(4,1,dt.datetime(2026,10,23)); c.number_format="dd/mm/yyyy"; c=wl.cell(4,2,50799.89); c.number_format='#,##0.00'; c=wl.cell(4,3,7782.82); c.number_format='#,##0.00'
 wl.cell(4,11,"NextWise value 23/10/2026 (after Carrefour→Ahold, ETZ→Wolters Kluwer, +2 L'Oréal)").font=F(i=True,color="7F7F7F")
+for _r,(_d,_v,_c,_n) in enumerate([((2026,10,26),51082.34,7847.32,"NextWise value at close"),((2026,10,28),51138.56,7886.96,"NextWise value at close"),((2026,10,29),51539.25,7970.22,"NextWise value at close (after IEGA → CSH)"),((2026,10,30),51832.02,7969.42,"NextWise value at close; Snam added; October ranking 30th (16.71 pts)")],start=5):
+    c=wl.cell(_r,1,dt.datetime(*_d)); c.number_format="dd/mm/yyyy"; c=wl.cell(_r,2,_v); c.number_format='#,##0.00'; c=wl.cell(_r,3,_c); c.number_format='#,##0.00'
+    wl.cell(_r,11,_n).font=F(i=True,color="7F7F7F")
 for r in range(2,LOG+2):
     if r>2:
         for col in (1,2,3): inp(wl.cell(r,col))

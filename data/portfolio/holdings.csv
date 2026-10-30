@@ -10,7 +10,6 @@ SAN,Sanofi,Paris,Stock,Pharmaceuticals,Defensive,"France-listed, global",31,72.3
 HO,Thales,Paris,Stock,Aerospace & defence,Cyclical / growth,"France-listed, global",10,227.8,228.0,2026-10-23
 UNA,Unilever,Amsterdam,Stock,Household & personal care,Defensive,Outside France,38,58.36,59.02,2026-10-23
 ORA,Orange,Paris,Stock,Telecoms,Defensive,"France-listed, global",156,14.379,14.205,2026-10-23
-IEGA,iShares Core € Govt Bond,Amsterdam,ETF,Euro government bonds,Bonds & cash,Outside France,21,105.19,104.79,2026-10-23
 ENGI,Engie,Paris,Stock,Utilities,Defensive,France domestic,96,23.581,22.81,2026-10-23
 CS,AXA,Paris,Stock,Insurance,Financials,France domestic,52,43.01,41.71,2026-10-23
 ACA,Crédit Agricole,Paris,Stock,Banking,Financials,France domestic,143,15.85,14.92,2026-10-23
@@ -19,4 +18,6 @@ ML,Michelin,Paris,Stock,Tyres / automotive,Cyclical / growth,"France-listed, glo
 LR,Legrand,Paris,Stock,Electrical equipment,Cyclical / growth,"France-listed, global",16,130.0,124.1,2026-10-23
 AD,Ahold Delhaize,Amsterdam,Stock,Food retail,Defensive,Outside France,57,32.49,33.14,2026-10-23
 OR,L'Oréal,Paris,Stock,Cosmetics,Cyclical / growth,"France-listed, global",3,410.817,436.3,2026-10-23
-CASH,Cash,,Cash,Cash,Bonds & cash,Cash,1,1243.57,1243.57,2026-10-23
+CSH,Amundi EUR Overnight Return,Paris,ETF,Money market,Bonds & cash,Cash,19,114.82,114.82,2026-10-23
+SRG,Snam,Milan,Stock,Gas infrastructure,Defensive,Outside France,205,6.12,6.12,2026-10-23
+CASH,Cash,,Cash,Cash,Bonds & cash,Cash,1,18.90,18.90,2026-10-23

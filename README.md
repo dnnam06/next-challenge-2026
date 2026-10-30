@@ -42,11 +42,12 @@ streamlit run app.py
 To update it, edit `data/portfolio/performance_log.csv` (one row per NextWise value) and `data/portfolio/holdings.csv`
 (shares, average cost, last price). The page recalculates everything else.
 
-## Status (23/10/2026)
-NextWise value €50,799.89 (−0.29% vs start incl. free shares) vs CAC 40 −0.83% since 05/10.
-20 lines (17 stocks, 3 ETFs), all contest rules satisfied (largest line 9.4%, Σ lines >5% = 27%).
-Week of 19–23/10: Carrefour → Ahold Delhaize (profit warning, France-specific risk), trimmed ETZ → Wolters Kluwer, sold odd free shares (Société Générale, Thermador), added L'Oréal after its Q3 beat, bought Unilever.
-See `excel/03_Live_Tracker.xlsx` and `excel/05_Actual_Portfolio_Risk_Analysis.xlsx`.
+## Status (30/10/2026)
+NextWise value €51,832.02 (+1.74% vs start incl. free shares) vs CAC 40 +1.55% since 05/10.
+21 lines (18 stocks, 3 ETFs), all contest rules satisfied (largest line 9.4%, Σ lines >5% = 27%).
+October ranking: 30th in Next Challenge (16.71 pts), 34th in Trading Euronext.
+Week of 26–30/10: euro government bond ETF (IEGA) → money-market ETF (CSH); added Snam (Milan) as a 21st line.
+See `excel/03_Live_Tracker.xlsx` and `journal/2026-10-31.md`.
 
 ## Disclaimer
 Educational project in a simulated competition — not investment advice.
