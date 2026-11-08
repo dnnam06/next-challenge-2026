@@ -17,30 +17,33 @@ def W(ws,d):
 def inp(c,fill=GREEN): c.fill=PatternFill("solid",fgColor=fill); c.font=F(color="0000FF")
 red=PatternFill("solid",fgColor="F8CBAD"); grn=PatternFill("solid",fgColor="C6EFCE"); yel=PatternFill("solid",fgColor=YEL)
 
-# name, ticker, type, sector, qty, avg price, close 15/10, target weight
+# name, ticker, type, sector, last price (NextWise close 06/11/2026), target weight
 H=[
-('Air Liquide', 'AI.PA', 'Stock', 'Industrial Gases', 174.68, 0.09),
-('TotalEnergies', 'TTE.PA', 'Stock', 'Energy', 83.45, 0.09),
-('iShares MSCI World Swap PEA', 'WPEA', 'ETF', 'Global equities (ETF)', 7.118, 0.09),
-('BNP Paribas Easy STOXX Europe 600', 'ETZ', 'ETF', 'European equities (ETF)', 20.975, 0.05),
-('AXA', 'CS.PA', 'Stock', 'Insurance', 41.71, 0.045),
-('Capgemini', 'CAP.PA', 'Stock', 'IT Services', 123.95, 0.045),
-('Crédit Agricole', 'ACA.PA', 'Stock', 'Banking', 14.92, 0.045),
-('Danone', 'BN.PA', 'Stock', 'Food & Beverages', 62.24, 0.045),
-('Engie', 'ENGI.PA', 'Stock', 'Utilities', 22.81, 0.045),
-('Euronext', 'ENX.PA', 'Stock', 'Financial Services / Exchanges', 177.7, 0.045),
-('Legrand', 'LR.PA', 'Stock', 'Electrical Equipment', 124.1, 0.045),
-('Michelin', 'ML.PA', 'Stock', 'Tyres / Automotive', 31.27, 0.045),
-('Orange', 'ORA.PA', 'Stock', 'Telecommunications', 14.205, 0.045),
-('Sanofi', 'SAN.PA', 'Stock', 'Healthcare / Pharmaceuticals', 74.12, 0.045),
-('Thales', 'HO.PA', 'Stock', 'Aerospace / Defense', 228.0, 0.045),
+('Air Liquide', 'AI.PA', 'Stock', 'Industrial Gases', 187.78, 0.09),
+('TotalEnergies', 'TTE.PA', 'Stock', 'Energy', 79.73, 0.09),
+('iShares MSCI World Swap PEA', 'WPEA', 'ETF', 'Global equities (ETF)', 6.977, 0.09),
+('BNP Paribas Easy STOXX Europe 600', 'ETZ', 'ETF', 'European equities (ETF)', 21.42, 0.05),
+('AXA', 'CS.PA', 'Stock', 'Insurance', 44.68, 0.045),
+('Capgemini', 'CAP.PA', 'Stock', 'IT Services', 126.9, 0.045),
+('Crédit Agricole', 'ACA.PA', 'Stock', 'Banking', 15.84, 0.045),
+('Danone', 'BN.PA', 'Stock', 'Food & Beverages', 67.12, 0.045),
+('Engie', 'ENGI.PA', 'Stock', 'Utilities', 24.2, 0.045),
+('Euronext', 'ENX.PA', 'Stock', 'Financial Services / Exchanges', 170.0, 0.045),
+('Legrand', 'LR.PA', 'Stock', 'Electrical Equipment', 129.65, 0.045),
+('Michelin', 'ML.PA', 'Stock', 'Tyres / Automotive', 33.2, 0.045),
+('Orange', 'ORA.PA', 'Stock', 'Telecommunications', 15.11, 0.045),
+('Sanofi', 'SAN.PA', 'Stock', 'Healthcare / Pharmaceuticals', 83.74, 0.045),
+('Thales', 'HO.PA', 'Stock', 'Aerospace / Defense', 221.7, 0.045),
 ('iShares Core EUR Govt Bond', 'IEGA', 'ETF', 'Euro government bonds (ETF)', 104.79, 0.045),
-("L'Oréal", 'OR.PA', 'Stock', 'Cosmetics / Consumer Goods', 436.3, 0.025),
-('Unilever', 'UNA', 'Stock', 'Consumer Staples (Home & Personal Care, NL/UK)', 59.02, 0.045),
-('Ahold Delhaize', 'AD', 'Stock', 'Food Retail (US/Benelux)', 33.14, 0.045),
-('Wolters Kluwer', 'WKL', 'Stock', 'Professional Information & Software', 88.18, 0.02),
-('Amundi EUR Overnight Return', 'CSH', 'ETF', 'Money market (ETF)', 114.82, 0.043),
-('Snam', 'SRG', 'Stock', 'Gas infrastructure (Italy)', 6.12, 0.025),
+("L'Oréal", 'OR.PA', 'Stock', 'Cosmetics / Consumer Goods', 449.8, 0.025),
+('Unilever', 'UNA', 'Stock', 'Consumer Staples (Home & Personal Care, NL/UK)', 59.31, 0.045),
+('Ahold Delhaize', 'AD', 'Stock', 'Food Retail (US/Benelux)', 34.22, 0.045),
+('Wolters Kluwer', 'WKL', 'Stock', 'Professional Information & Software', 90.08, 0.02),
+('Amundi EUR Overnight Return', 'CSH', 'ETF', 'Money market (ETF)', 114.83, 0.043),
+('Snam', 'SRG', 'Stock', 'Gas infrastructure (Italy)', 6.20, 0.025),
+('Amundi MSCI Emerging Markets', 'AEEM', 'ETF', 'Emerging-market equities (ETF)', 7.13, 0.038),
+('KBC Group', 'KBC', 'Stock', 'Banking (Belgium)', 117.40, 0.02),
+('Amundi Euro Gov Bond 1-3Y', 'MTA', 'ETF', 'Euro government bonds 1-3y (ETF)', 128.11, 0.044),
 ]
 TX=[("IEGA","Buy",21,105.19),("CA.PA","Buy",135,16.45),("CS.PA","Buy",52,43.01),("ML.PA","Buy",66,33.99),("HO.PA","Buy",10,227.8),("ENGI.PA","Buy",95,23.59),
 ("BN.PA","Buy",37,60.82),("CAP.PA","Buy",19,117.95),("LR.PA","Buy",16,130.0),("ACA.PA","Buy",143,15.85),("SAN.PA","Buy",31,72.31),("ORA.PA","Buy",155,14.38),
@@ -57,7 +60,17 @@ TX=[("IEGA","Buy",21,105.19),("CA.PA","Buy",135,16.45),("CS.PA","Buy",52,43.01),
 ("OR.PA","Buy",2,429.20,dt.datetime(2026,10,23),"Added after Q3 beat (+7.7% LFL); limit €430 to avoid chasing the gap"),
 ("IEGA","Sell",21,105.31,dt.datetime(2026,10,29),"Euro govt bonds → money market (ECB may still hike; duration risk)"),
 ("CSH","Buy",19,114.82,dt.datetime(2026,10,29),"Amundi EUR Overnight Return (FR0010510800), replaces IEGA"),
-("SRG","Buy",205,6.12,dt.datetime(2026,10,30),"Euronext Milan; 21st line, regulated gas infrastructure, low beta, outside France")]
+("SRG","Buy",205,6.12,dt.datetime(2026,10,30),"Euronext Milan; 21st line, regulated gas infrastructure, low beta, outside France"),
+("TTE.PA","Sell",14,85.33,dt.datetime(2026,11,2),"Trim to ~7% to lower concentration (HHI)"),
+("AI.PA","Sell",7,181.06,dt.datetime(2026,11,2),"Trim to ~7% to lower concentration (HHI)"),
+("WPEA","Buy",60,7.088,dt.datetime(2026,11,2),"Top-up world ETF to ~9.4% (look-through keeps HHI low)"),
+("AEEM","Buy",265,7.335,dt.datetime(2026,11,2),"Amundi MSCI Emerging Markets (LU1681045370); 22nd line"),
+("CSH","Sell",19,114.83,dt.datetime(2026,11,4),"Money-market ETF counted as cash by NextWise"),
+("ACA.PA","Sell",72,15.19,dt.datetime(2026,11,4),"Half switch to KBC (France exposure, highest marginal risk)"),
+("ML.PA","Sell",33,32.60,dt.datetime(2026,11,4),"Half sale (high marginal risk, weak volumes)"),
+("WKL","Buy",12,89.04,dt.datetime(2026,11,4),"Second half after good nine-month update"),
+("KBC","Buy",9,116.60,dt.datetime(2026,11,4),"Euronext Brussels; replaces half of Credit Agricole"),
+("MTA","Buy",18,127.89,dt.datetime(2026,11,4),"Short euro government bonds; counted as an investment, not cash")]
 N=len(H); EXTRA=4; NR=N+EXTRA   # 4 empty rows for new lines (e.g. IEGA / Veolia)
 CAP=50000; TXN=300; LOG=150
 wb=openpyxl.Workbook(); wb.remove(wb.active)
@@ -197,7 +210,7 @@ c=wl.cell(3,1,dt.datetime(2026,10,19)); c.number_format="dd/mm/yyyy"; c=wl.cell(
 wl.cell(3,11,"NextWise value at close 19/10/2026 (after Unilever purchase)").font=F(i=True,color="7F7F7F")
 c=wl.cell(4,1,dt.datetime(2026,10,23)); c.number_format="dd/mm/yyyy"; c=wl.cell(4,2,50799.89); c.number_format='#,##0.00'; c=wl.cell(4,3,7782.82); c.number_format='#,##0.00'
 wl.cell(4,11,"NextWise value 23/10/2026 (after Carrefour→Ahold, ETZ→Wolters Kluwer, +2 L'Oréal)").font=F(i=True,color="7F7F7F")
-for _r,(_d,_v,_c,_n) in enumerate([((2026,10,26),51082.34,7847.32,"NextWise value at close"),((2026,10,28),51138.56,7886.96,"NextWise value at close"),((2026,10,29),51539.25,7970.22,"NextWise value at close (after IEGA → CSH)"),((2026,10,30),51832.02,7969.42,"NextWise value at close; Snam added; October ranking 30th (16.71 pts)")],start=5):
+for _r,(_d,_v,_c,_n) in enumerate([((2026,10,26),51082.34,7847.32,"NextWise value at close"),((2026,10,28),51138.56,7886.96,"NextWise value at close"),((2026,10,29),51539.25,7970.22,"NextWise value at close (after IEGA → CSH)"),((2026,10,30),51832.02,7969.42,"NextWise value at close; Snam added; October ranking 30th (16.71 pts)"),((2026,11,2),51793.73,8047.69,"After TTE/AI trim -> WPEA/AEEM"),((2026,11,3),51631.76,8020.31,"NextWise value at close"),((2026,11,4),52562.62,8177.89,"US midterms rally; CSH->MTA, ACA/ML halves -> KBC/WKL"),((2026,11,5),52659.39,8205.37,"Nasdaq -5.5% (AI sell-off)"),((2026,11,6),52134.15,8139.00,"NextWise value at close")],start=5):
     c=wl.cell(_r,1,dt.datetime(*_d)); c.number_format="dd/mm/yyyy"; c=wl.cell(_r,2,_v); c.number_format='#,##0.00'; c=wl.cell(_r,3,_c); c.number_format='#,##0.00'
     wl.cell(_r,11,_n).font=F(i=True,color="7F7F7F")
 for r in range(2,LOG+2):

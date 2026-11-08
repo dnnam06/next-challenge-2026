@@ -35,3 +35,13 @@ date,ticker,side,quantity,price,note
 2026-10-29,IEGA,Sell,21,105.31,euro govt bonds -> money market
 2026-10-29,CSH,Buy,19,114.82,Amundi EUR Overnight Return (FR0010510800); replaces IEGA
 2026-10-30,SRG,Buy,205,6.12,Euronext Milan; 21st line (Snam)
+2026-11-02,TTE.PA,Sell,14,85.33,trim to ~7% (lower HHI)
+2026-11-02,AI.PA,Sell,7,181.06,trim to ~7% (lower HHI)
+2026-11-02,WPEA,Buy,60,7.088,top-up world ETF to ~9.4%
+2026-11-02,AEEM,Buy,265,7.335,Amundi MSCI Emerging Markets (LU1681045370); 22nd line
+2026-11-04,CSH,Sell,19,114.83,money market counted as cash by NextWise -> short euro govt bond ETF
+2026-11-04,ACA.PA,Sell,72,15.19,half switch to KBC (reduce France exposure)
+2026-11-04,ML.PA,Sell,33,32.60,half sale (high marginal risk)
+2026-11-04,WKL,Buy,12,89.04,second half after good nine-month update
+2026-11-04,KBC,Buy,9,116.60,Euronext Brussels; replaces half of Credit Agricole
+2026-11-04,MTA,Buy,18,127.89,Amundi Euro Gov Bond 1-3Y (LU1650487413)
