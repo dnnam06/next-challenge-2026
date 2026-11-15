@@ -42,12 +42,12 @@ streamlit run app.py
 To update it, edit `data/portfolio/performance_log.csv` (one row per NextWise value) and `data/portfolio/holdings.csv`
 (shares, average cost, last price). The page recalculates everything else.
 
-## Status (06/11/2026)
-NextWise value €52,134.15 (+2.33% vs start incl. free shares) vs CAC 40 +3.71% since 05/10.
-23 lines (18 stocks, 5 ETFs), all contest rules satisfied (largest line 9.2%, Σ lines >5% ≈ 23%).
-October ranking: 30th in Next Challenge (16.71 pts), 34th in Trading Euronext.
-Week of 2–6/11: trimmed the two largest stocks into world and emerging-market ETFs, replaced the money-market ETF with short euro government bonds, switched half of Crédit Agricole to KBC and half of Michelin to Wolters Kluwer. HHI (look-through) 4.8% → 4.0%.
-See `excel/03_Live_Tracker.xlsx` and `journal/2026-11-07.md`.
+## Status (13/11/2026)
+NextWise value €53,457.15 (+4.93% vs start incl. free shares) vs CAC 40 +6.64% since 05/10.
+23 lines (18 stocks, 5 ETFs), all contest rules satisfied (largest line 9.2%, Σ lines >5% ≈ 28%).
+APTimum risk report (09/11): volatility 9.2% vs 12.0% for the benchmark, beta 0.57, HHI 3.8% (look-through), effective number of securities 26.7.
+Week of 9–13/11: no trades. Portfolio +2.5% vs CAC 40 +2.8%; ahead of the index on the last three days of the week.
+See `excel/03_Live_Tracker.xlsx` and `journal/2026-11-14.md`.
 
 ## Disclaimer
 Educational project in a simulated competition — not investment advice.
