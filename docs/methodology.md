@@ -1,0 +1,65 @@
+# Methodology
+
+How the portfolio is built, monitored and changed. Rules are written before they are needed, so that decisions in a falling or euphoric market follow a plan instead of a mood.
+
+## 1. Objective and scoring
+
+The NextWise Next Challenge ranks portfolios on more than raw return. The October ranking showed the weights in practice:
+
+| Criterion | What it rewards | Lesson |
+|---|---|---|
+| Gross performance | Return since the start | About +1.4% of extra return was worth only ~0.5 point |
+| Risk-adjusted performance | Return per unit of volatility | The largest gap to the leader in October |
+| HHI (concentration, ETFs looked through) | Many small, unrelated exposures | Worth a full point on its own |
+| Sectors, diversification ratio, UCITS 5/10/40 | Breadth and contest compliance | Must stay "OK" at all times |
+
+The strategy therefore targets **low volatility, low concentration and steady return**, accepting that the portfolio will lag the CAC 40 in strong rallies.
+
+## 2. Construction
+
+1. **Universe analysis** (`excel/01_…`): return, volatility, beta, drawdown and correlation for the 40 CAC 40 stocks, January–September 2026.
+2. **Allocation tests** (`excel/02_…`, `scripts/allocation_methods_oos_test.py`): equal weight, inverse volatility, minimum variance and maximum Sharpe, fitted on January–June and tested on July–September.
+3. **Selection**: low-beta, low-correlation stocks across sectors, plus broad equity ETFs (world, Europe, emerging markets) and a short-dated euro government bond ETF.
+4. **Look-through effect**: NextWise splits ETFs into their underlying holdings when it computes HHI, so a broad ETF adds weight without adding concentration. This is why the largest line is a world ETF.
+
+## 3. Standing rules
+
+| Rule | Threshold | Action |
+|---|---|---|
+| Maximum line | 10% (contest) · review at **9.8%** | Trim back to ~7–8% |
+| Lines above 5% | Sum ≤ 40% (UCITS 5/10/40) | Trim the largest single stocks |
+| Number of lines | ≥ 20 | Replace, never just sell |
+| Profit-taking | Gain > 15% **and** weight > 6%, or price above the analyst consensus target | Sell about one third |
+| Guidance cut | Structural (demand, margins) vs one-off (incident, accounting) | Act on structural cuts only |
+| Line-specific review levels | e.g. a price floor set after a weak quarter | Re-examine the thesis, not automatic selling |
+| Switching | Prefer **half switches** | Limits the cost of being wrong on timing |
+
+**Three checks before every trade** (replaced a "maximum two changes per week" limit, since the contest has no trading fees):
+1. A concrete reason (a rule, a result, a risk figure), not a feeling.
+2. The relevant information has been read (results, guidance, risk report).
+3. The destination of the money is decided before selling.
+
+## 4. Scenario table (checked every weekday morning)
+
+| Indicator | Trigger | Pre-agreed action |
+|---|---|---|
+| French 10-year yield (OAT) | > 5.2% | Reduce French bank exposure, review insurers |
+| Brent crude | Close < $90 or > $115 | Trim the oil major below $90; check the 9.8% limit above $115 |
+| Nasdaq / AI news | > 10% below its peak | No new purchases of AI-exposed ETFs or stocks |
+| VIX | > 25 | **No panic selling**; let the defensive lines work |
+| Euro inflation / ECB | > 4% or a hike signal | Watch utilities and infrastructure; the short bond ETF is the buffer |
+
+Indicators are colour-coded green / amber / red in a short daily brief. A trigger must be met on a **closing** basis; intraday touches do not count.
+
+## 5. Risk monitoring
+
+- **Official source**: the APTimum market risk report provided by NextWise (ex-ante volatility, beta, VaR, tracking error, HHI, effective number of securities, marginal contribution to risk, historical stress scenarios). Its figures are stored in `data/portfolio/risk_aptimum.csv` and shown first in the dashboard.
+- **Own calculations**: realised beta and volatility from the daily NextWise values, and a pro-forma estimate from historical prices. These are cross-checks, not the reference.
+- **Marginal risk**: lines whose share of portfolio risk exceeds their weight (so far, financials) are the first candidates when risk must be reduced.
+
+## 6. Records
+
+- `data/portfolio/` — holdings, transactions (with the reason for each order) and the daily NextWise value against the CAC 40.
+- `journal/` — one review per week: market events, decisions and what was learned.
+- `reports/` — one summary per monthly ranking.
+- `excel/03_Live_Tracker.xlsx` — formula-driven tracker rebuilt by `scripts/build_live_tracker.py`.
