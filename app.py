@@ -216,10 +216,28 @@ with tab_t:
                                 "amount": st.column_config.NumberColumn("Amount (€)", format="%.2f")})
 
 with tab_r:
-    st.dataframe(risk_measures(h, prices), hide_index=True, width="stretch")
-    st.caption(f"Pro-forma: current weights applied to daily closes "
-               f"{prices.index.min():%d/%m/%Y}–{prices.index.max():%d/%m/%Y}. "
-               f"Cash earns 0. Sharpe uses a {RISK_FREE:.0%} risk-free rate.")
+    apt_file = DATA / "portfolio" / "risk_aptimum.csv"
+    if apt_file.exists():
+        apt = pd.read_csv(apt_file)
+
+        def fmt(v, f):
+            if pd.isna(v):
+                return ""
+            return f"{v:.1%}" if f == "pct" else f"{int(v):,}" if f == "int" else f"{v:.2f}"
+
+        apt["Portfolio"] = [fmt(v, f) for v, f in zip(apt["portfolio"], apt["format"])]
+        apt["Benchmark"] = [fmt(v, f) for v, f in zip(apt["benchmark"], apt["format"])]
+        st.subheader("Official risk report (APTimum)")
+        st.dataframe(apt[["measure", "Portfolio", "Benchmark"]].rename(columns={"measure": "Measure"}),
+                     hide_index=True, width="stretch")
+        st.caption(f"Source: APTimum market risk report provided by NextWise, {apt['report_date'].iloc[0]}. "
+                   "ETFs are looked through. Benchmark = the contest's pooled composition of risky assets. "
+                   "The last row is measured on the portfolio's own NextWise values against the CAC 40.")
+    with st.expander("Pro-forma estimate from historical prices (own calculation)"):
+        st.dataframe(risk_measures(h, prices), hide_index=True, width="stretch")
+        st.caption(f"Current weights applied to daily closes "
+                   f"{prices.index.min():%d/%m/%Y}–{prices.index.max():%d/%m/%Y}. Lines without price history "
+                   f"and cash earn 0, so this understates risk. Sharpe uses a {RISK_FREE:.0%} risk-free rate.")
 
 with tab_a:
     a1, a2 = st.columns(2)

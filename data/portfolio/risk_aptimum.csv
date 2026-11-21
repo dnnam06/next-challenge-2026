@@ -1,0 +1,20 @@
+report_date,id,measure,portfolio,benchmark,format
+2026-11-16,vol,"Volatility (ex-ante, annualised)",0.092,0.119,pct
+2026-11-16,beta,Beta,0.56,1.0,num
+2026-11-16,sysbeta,Systematic beta,0.57,1.0,num
+2026-11-16,var1,"VaR 99%, 1 day",0.018,0.023,pct
+2026-11-16,var20,"VaR 99%, 20 days",0.074,0.097,pct
+2026-11-16,cvar20,"Conditional VaR 99%, 20 days",0.098,0.142,pct
+2026-11-16,te,Tracking error vs benchmark,0.082,,pct
+2026-11-16,corr,Correlation with benchmark,0.73,,num
+2026-11-16,hhi,HHI (look-through),0.038,0.015,pct
+2026-11-16,neff,Effective number of securities,26.4,68.4,num
+2026-11-16,dr,Diversification ratio,2.12,2.52,num
+2026-11-16,nsec,Number of securities,23,1212,int
+2026-11-16,maxw,Largest line,0.091,0.056,pct
+2026-11-16,sum5,Sum of lines above 5%,0.281,0.056,pct
+2026-11-16,s_tech,Scenario: US tech sell-off,-0.0388,-0.152,pct
+2026-11-16,s_covid,Scenario: Covid crash 2020,-0.2111,-0.3138,pct
+2026-11-16,s_gfc,Scenario: 2008 financial crisis,-0.2067,-0.2948,pct
+2026-11-16,s_war,Scenario: 2022 war and inflation,-0.1322,-0.2337,pct
+2026-11-16,rbeta,"Realised beta vs CAC 40 (17 sessions, 28/10–20/11)",0.74,,num
