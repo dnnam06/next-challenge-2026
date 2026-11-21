@@ -42,12 +42,12 @@ streamlit run app.py
 To update it, edit `data/portfolio/performance_log.csv` (one row per NextWise value) and `data/portfolio/holdings.csv`
 (shares, average cost, last price). The page recalculates everything else.
 
-## Status (13/11/2026)
-NextWise value €53,457.15 (+4.93% vs start incl. free shares) vs CAC 40 +6.64% since 05/10.
-23 lines (18 stocks, 5 ETFs), all contest rules satisfied (largest line 9.2%, Σ lines >5% ≈ 28%).
-APTimum risk report (09/11): volatility 9.2% vs 12.0% for the benchmark, beta 0.57, HHI 3.8% (look-through), effective number of securities 26.7.
-Week of 9–13/11: no trades. Portfolio +2.5% vs CAC 40 +2.8%; ahead of the index on the last three days of the week.
-See `excel/03_Live_Tracker.xlsx` and `journal/2026-11-14.md`.
+## Status (20/11/2026)
+NextWise value €51,163.58 (+0.43% vs start incl. free shares) vs CAC 40 +1.02% since 05/10.
+23 lines (18 stocks, 5 ETFs), all contest rules satisfied (largest line 9.0%, Σ lines >5% ≈ 28%).
+APTimum risk report (16/11): volatility 9.2% vs 11.9% for the benchmark, beta 0.56, HHI 3.8% (look-through), effective number of securities 26.4.
+Week of 16–20/11: no trades. AI-led sell-off; portfolio −4.3% vs CAC 40 −5.3%. Gap to the index narrowed from −2.3 pt (10/11) to −0.6 pt.
+See `excel/03_Live_Tracker.xlsx` and `journal/2026-11-21.md`.
 
 ## Disclaimer
 Educational project in a simulated competition — not investment advice.
