@@ -3,3 +3,8 @@ __pycache__/
 .DS_Store
 ~$*.xlsx
 .ipynb_checkpoints/
+# local
+.streamlit/secrets.toml
+.venv/
+.pytest_cache/
+prices_*.csv
