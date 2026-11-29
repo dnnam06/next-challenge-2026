@@ -46,3 +46,9 @@ date,ticker,side,quantity,price,note
 2026-11-04,KBC,Buy,9,116.60,Euronext Brussels; replaces half of Credit Agricole
 2026-11-04,MTA,Buy,18,127.89,Amundi Euro Gov Bond 1-3Y (LU1650487413)
 2026-11-12,UNA,Dividend,38,0.4676,quarterly dividend credited in cash (EUR 17.77)
+2026-11-24,TTE.PA,Sell,14,77.00,Brent closed below $90 on 23/11 ($89.37): pre-agreed oil rule
+2026-11-24,MTA,Buy,8,128.18,Destination of the TotalEnergies sale (short euro govt bond ETF)
+2026-11-25,SAN.PA,Sell,10,95.50,Profit-taking rule: close 93.58 above consensus target ~93
+2026-11-25,AD,Buy,28,35.62,Destination of the Sanofi sale: lowest marginal risk per APTimum
+2026-11-26,CS.PA,Sell,26,45.65,Cut financials risk: AXA highest marginal risk (APTimum 19/11); half switch
+2026-11-26,MTA,Buy,9,128.19,Destination of the AXA sale (short euro govt bond ETF)

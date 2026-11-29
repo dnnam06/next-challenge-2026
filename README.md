@@ -6,17 +6,18 @@ Personal project for the **NextWise Next Challenge**, a student stock-market com
 
 ![Dashboard](docs/img/dashboard.png)
 
-## At a glance (20/11/2026)
+## At a glance (27/11/2026)
 
 | | Portfolio | Reference |
 |---|---|---|
-| Value (NextWise) | **€51,163.58** | start €50,945.71 |
-| Return since 05/10 | **+0.43%** | CAC 40 +1.02% |
-| Week of 16–20/11 (AI sell-off) | **−4.3%** | CAC 40 −5.3% |
-| Ex-ante volatility (APTimum) | **9.2%** | benchmark 11.9% |
-| Beta (APTimum) | **0.56** | 1.00 |
+| Value (NextWise) | **€52,770.27** | start €50,945.71 |
+| Return since 05/10 | **+3.58%** | CAC 40 +3.58% |
+| Week of 23–27/11 | **+3.1%** | CAC 40 +2.5% |
+| Ex-ante volatility (APTimum, 23/11) | **9.2%** | benchmark 11.7% |
+| Beta (APTimum, 23/11) | **0.58** | 1.00 |
 | HHI, ETFs looked through | **3.8%** | down from 4.8% at the end of October |
-| US tech sell-off scenario | **−3.9%** | benchmark −15.2% |
+| US tech sell-off scenario | **−3.9%** | benchmark −14.7% |
+| Ranking (November, provisional) | Next Challenge 27th · Euronext Trading Game **5th** | |
 | Lines | 23 (18 stocks, 5 ETFs) | all contest rules met |
 
 ![Performance vs CAC 40](docs/img/performance.png)
@@ -62,7 +63,7 @@ python scripts/update_day.py --date 2026-11-23 --value 51234.56 --cac 7950.12 --
 `prices_*.csv` has two columns, `ticker,price` (closing prices shown on NextWise). The script updates the holdings and the performance log, then prints the contest-rule checks.
 
 ## Status
-Week of 16–20/11: no trades. AI-led sell-off; portfolio −4.3% vs CAC 40 −5.3%. Gap to the index narrowed from −2.3 pt (10/11) to −0.6 pt. Latest review: [`journal/2026-11-21.md`](journal/2026-11-21.md).
+Week of 23–27/11: three rule-based trades (oil rule, profit-taking on a stock above its consensus target, risk reduction in financials). Portfolio +3.1% vs CAC 40 +2.5%; the gap to the index since the start is now zero. Latest review: [`journal/2026-11-28.md`](journal/2026-11-28.md).
 
 ## Disclaimer
 Educational project in a simulated competition — not investment advice. Prices: Euronext Live. Risk figures: APTimum report provided by NextWise.
