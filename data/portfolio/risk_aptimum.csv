@@ -1,22 +1,22 @@
 report_date,id,measure,portfolio,benchmark,format
-2026-11-23,vol,"Volatility (ex-ante, annualised)",0.092,0.117,pct
-2026-11-23,beta,Beta,0.58,1.0,num
-2026-11-23,sysbeta,Systematic beta,0.59,1.0,num
-2026-11-23,var1,"VaR 99%, 1 day",0.018,0.023,pct
-2026-11-23,var20,"VaR 99%, 20 days",0.073,0.092,pct
-2026-11-23,cvar20,"Conditional VaR 99%, 20 days",0.097,0.13,pct
-2026-11-23,te,Tracking error vs benchmark,0.079,,pct
-2026-11-23,corr,Correlation with benchmark,0.74,,num
-2026-11-23,hhi,HHI (look-through),0.038,0.014,pct
-2026-11-23,neff,Effective number of securities,26.5,69.3,num
-2026-11-23,dr,Diversification ratio,2.12,2.56,num
-2026-11-23,nsec,Number of securities,23,1239,int
-2026-11-23,maxw,Largest line,0.092,0.055,pct
-2026-11-23,sum5,Sum of lines above 5%,0.281,0.055,pct
-2026-11-23,s_tech,Scenario: US tech sell-off,-0.0389,-0.1473,pct
-2026-11-23,s_covid,Scenario: Covid crash 2020,-0.2109,-0.3094,pct
-2026-11-23,s_gfc,Scenario: 2008 financial crisis,-0.2069,-0.2878,pct
-2026-11-23,s_war,Scenario: 2022 war and inflation,-0.1329,-0.2309,pct
-2026-11-23,s_euro10,Scenario: European equities -10%,-0.0499,-0.0692,pct
-2026-11-23,s_sov,Scenario: 2010 euro sovereign crisis,-0.094,-0.0783,pct
-2026-11-23,rbeta,"Realised beta vs CAC 40 (21 sessions, 28/10–26/11)",0.71,,num
+2026-11-30,vol,"Volatility (ex-ante, annualised)",0.086,0.115,pct
+2026-11-30,beta,Beta,0.57,1.0,num
+2026-11-30,sysbeta,Systematic beta,0.58,1.0,num
+2026-11-30,var1,"VaR 99%, 1 day",0.017,0.038,pct
+2026-11-30,var20,"VaR 99%, 20 days",0.069,0.162,pct
+2026-11-30,cvar20,"Conditional VaR 99%, 20 days",0.092,0.248,pct
+2026-11-30,te,Tracking error vs benchmark,0.074,,pct
+2026-11-30,corr,Correlation with benchmark,0.76,,num
+2026-11-30,hhi,HHI (look-through),0.037,0.014,pct
+2026-11-30,neff,Effective number of securities,27.3,71.0,num
+2026-11-30,dr,Diversification ratio,2.14,2.59,num
+2026-11-30,nsec,Number of securities,23,1223,int
+2026-11-30,maxw,Largest line,0.091,0.055,pct
+2026-11-30,sum5,Sum of lines above 5%,0.307,0.055,pct
+2026-11-30,s_tech,Scenario: US tech sell-off,-0.0359,-0.1444,pct
+2026-11-30,s_covid,Scenario: Covid crash 2020,-0.1996,-0.3068,pct
+2026-11-30,s_gfc,Scenario: 2008 financial crisis,-0.1948,-0.2834,pct
+2026-11-30,s_war,Scenario: 2022 war and inflation,-0.1313,-0.2271,pct
+2026-11-30,s_euro10,Scenario: European equities -10%,-0.0477,-0.0684,pct
+2026-11-30,s_sov,Scenario: 2010 euro sovereign crisis,-0.0886,-0.0785,pct
+2026-11-30,rbeta,"Realised beta vs CAC 40 (21 sessions, 04/11–02/12)",0.73,,num

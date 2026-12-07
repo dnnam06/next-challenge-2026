@@ -1,25 +1,25 @@
 ticker,name,exchange,type,sector,role,exposure,shares,avg_cost,last_price,price_date
-AD,Ahold Delhaize,Amsterdam,Stock,Food retail,Defensive,Outside France,85,33.52,35.99,2026-11-27
-AI,Air Liquide,Paris,Stock,Industrial gases,Defensive,"France-listed, global",20,170.85,191.96,2026-11-27
-AEEM,Amundi MSCI Emerging Markets,Paris,ETF,Emerging-market equities,ETF equity,Outside France,265,7.34,7.06,2026-11-27
-MTA,Amundi Euro Gov Bond 1-3Y,Paris,ETF,Euro government bonds (1-3y),Bonds & cash,Outside France,35,128.03,128.29,2026-11-27
-CS,AXA,Paris,Stock,Insurance,Financials,France domestic,26,43.01,45.86,2026-11-27
-ETZ,BNP Paribas Easy STOXX Europe 600,Paris,ETF,European equities,ETF equity,Outside France,117,21.02,21.3,2026-11-27
-CAP,Capgemini,Paris,Stock,IT services,Cyclical / growth,"France-listed, global",19,117.95,121.75,2026-11-27
-ACA,Crédit Agricole,Paris,Stock,Banking,Financials,France domestic,71,15.85,15.62,2026-11-27
-BN,Danone,Paris,Stock,Food & beverages,Defensive,"France-listed, global",37,60.82,68.78,2026-11-27
-ENGI,Engie,Paris,Stock,Utilities,Defensive,France domestic,96,23.58,25.02,2026-11-27
-ENX,Euronext,Paris,Stock,Exchanges,Financials,Outside France,14,168.01,171.9,2026-11-27
-WPEA,iShares MSCI World Swap PEA,Paris,ETF,Global equities,ETF equity,Outside France,685,7.13,6.97,2026-11-27
-KBC,KBC Group,Brussels,Stock,Banking,Financials,Outside France,9,116.6,111.15,2026-11-27
-OR,L'Oréal,Paris,Stock,Cosmetics,Cyclical / growth,"France-listed, global",3,410.82,443.8,2026-11-27
-LR,Legrand,Paris,Stock,Electrical equipment,Cyclical / growth,"France-listed, global",16,130.0,124.5,2026-11-27
-ML,Michelin,Paris,Stock,Tyres / automotive,Cyclical / growth,"France-listed, global",33,33.99,31.19,2026-11-27
-ORA,Orange,Paris,Stock,Telecoms,Defensive,"France-listed, global",156,14.37,15.44,2026-11-27
-SAN,Sanofi,Paris,Stock,Pharmaceuticals,Defensive,"France-listed, global",21,72.21,97.65,2026-11-27
-SRG,Snam,Milan,Stock,Gas infrastructure,Defensive,Outside France,205,6.12,6.17,2026-11-27
-HO,Thales,Paris,Stock,Aerospace & defence,Cyclical / growth,"France-listed, global",10,227.8,239.2,2026-11-27
-TTE,TotalEnergies,Paris,Stock,Energy,Energy,"France-listed, global",29,80.86,78.56,2026-11-27
-UNA,Unilever,Amsterdam,Stock,Household & personal care,Defensive,Outside France,38,58.36,60.56,2026-11-27
-WKL,Wolters Kluwer,Amsterdam,Stock,Professional information,Cyclical / growth,Outside France,24,87.52,88.66,2026-11-27
-CASH,Cash,,Cash,Cash,Bonds & cash,Cash,1,103.99,103.99,2026-11-27
+AD,Ahold Delhaize,Amsterdam,Stock,Food retail,Defensive,Outside France,85,33.52,36.13,2026-12-07
+AI,Air Liquide,Paris,Stock,Industrial gases,Defensive,"France-listed, global",13,170.85,195,2026-12-07
+AEEM,Amundi MSCI Emerging Markets,Paris,ETF,Emerging-market equities,ETF equity,Outside France,265,7.34,7.099,2026-12-07
+MTA,Amundi Euro Gov Bond 1-3Y,Paris,ETF,Euro government bonds (1-3y),Bonds & cash,Outside France,35,128.03,128.54,2026-12-07
+CS,AXA,Paris,Stock,Insurance,Financials,France domestic,26,43.01,47.15,2026-12-07
+ETZ,BNP Paribas Easy STOXX Europe 600,Paris,ETF,European equities,ETF equity,Outside France,182,21.13,21.665,2026-12-07
+CAP,Capgemini,Paris,Stock,IT services,Cyclical / growth,"France-listed, global",19,117.95,126.05,2026-12-07
+BN,Danone,Paris,Stock,Food & beverages,Defensive,"France-listed, global",37,60.82,68.82,2026-12-07
+ENGI,Engie,Paris,Stock,Utilities,Defensive,France domestic,96,23.58,26.51,2026-12-07
+ENX,Euronext,Paris,Stock,Exchanges,Financials,Outside France,14,168.01,177.9,2026-12-07
+WPEA,iShares MSCI World Swap PEA,Paris,ETF,Global equities,ETF equity,Outside France,685,7.13,7.002,2026-12-07
+KPN,KPN,Amsterdam,Stock,Telecoms,Defensive,Outside France,116,4.36,4.485,2026-12-07
+OR,L'Oréal,Paris,Stock,Cosmetics,Cyclical / growth,"France-listed, global",3,410.82,464.5,2026-12-07
+LR,Legrand,Paris,Stock,Electrical equipment,Cyclical / growth,"France-listed, global",16,130.0,131,2026-12-07
+ML,Michelin,Paris,Stock,Tyres / automotive,Cyclical / growth,"France-listed, global",17,33.99,32.42,2026-12-07
+ORA,Orange,Paris,Stock,Telecoms,Defensive,"France-listed, global",156,14.37,15.375,2026-12-07
+SAN,Sanofi,Paris,Stock,Pharmaceuticals,Defensive,"France-listed, global",21,72.21,99.02,2026-12-07
+SRG,Snam,Milan,Stock,Gas infrastructure,Defensive,Outside France,205,6.12,6.206,2026-12-07
+HO,Thales,Paris,Stock,Aerospace & defence,Cyclical / growth,"France-listed, global",10,227.8,260.2,2026-12-07
+TTE,TotalEnergies,Paris,Stock,Energy,Energy,"France-listed, global",29,80.86,81.05,2026-12-07
+UNA,Unilever,Amsterdam,Stock,Household & personal care,Defensive,Outside France,38,58.36,61.92,2026-12-07
+WKL,Wolters Kluwer,Amsterdam,Stock,Professional information,Cyclical / growth,Outside France,24,87.52,92.5,2026-12-07
+IEAC,iShares Euro Corporate Bond (IEAC),Paris,ETF,Euro corporate bonds,ETF bond,Outside France,18,117.60,117.64,2026-12-07
+CASH,Cash,,Cash,Cash,Bonds & cash,Cash,1,109.59,109.59,2026-12-07

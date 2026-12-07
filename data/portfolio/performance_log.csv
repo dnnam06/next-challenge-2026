@@ -26,4 +26,10 @@ date,portfolio_value_eur,cac40_close,note
 2026-11-24,51900.97,8040.00,NextWise value at close (oil rule executed; Sanofi +9.8% on Insmed deal)
 2026-11-25,51756.98,7980.57,NextWise value at close (Sanofi profit-taking -> Ahold)
 2026-11-26,52500.12,8108.74,NextWise value at close (AXA half -> MTA; CAC +1.8%)
-2026-11-27,52770.27,8128.80,NextWise value at close (week +3.1%)
+2026-11-27,52770.27,8155.77,NextWise value at close (week +3.1%)
+2026-11-30,52827.89,8150.11,NextWise value at close (Air Liquide 7 -> Stoxx 600 ETF; November ranking cut-off)
+2026-12-01,53119.50,8217.69,NextWise value at close (Michelin 16 -> KPN 116; Orange dividend)
+2026-12-02,53709.69,8359.09,NextWise value at close (Thales dividend EUR 10.50; no trades)
+2026-12-03,53721.00,8365.59,"NextWise value at close (sold KBC 9 and Credit Agricole 71; CAC +0.08%, Euronext)"
+2026-12-04,54019.15,8347.40,"NextWise value at close (no trades; IEAC order not filled; CAC -0.22%, Euronext)"
+2026-12-07,53991.91,8346.75,"NextWise value at close (bought IEAC 18 at 117.60; CAC -0.01%, Euronext)"
