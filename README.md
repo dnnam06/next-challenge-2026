@@ -11,7 +11,7 @@ Personal project for the **NextWise Next Challenge**, a student stock-market com
 | | Portfolio | Reference |
 |---|---|---|
 | Value (NextWise) | **€52,770.27** | start €50,945.71 |
-| Return since 05/10 | **+3.58%** | CAC 40 +3.58% |
+| Return since 05/10 | **+3.58%** | CAC 40 +3.92% |
 | Week of 23–27/11 | **+3.1%** | CAC 40 +2.5% |
 | Ex-ante volatility (APTimum, 23/11) | **9.2%** | benchmark 11.7% |
 | Beta (APTimum, 23/11) | **0.58** | 1.00 |
@@ -63,7 +63,7 @@ python scripts/update_day.py --date 2026-11-23 --value 51234.56 --cac 7950.12 --
 `prices_*.csv` has two columns, `ticker,price` (closing prices shown on NextWise). The script updates the holdings and the performance log, then prints the contest-rule checks.
 
 ## Status
-Week of 23–27/11: three rule-based trades (oil rule, profit-taking on a stock above its consensus target, risk reduction in financials). Portfolio +3.1% vs CAC 40 +2.5%; the gap to the index since the start is now zero. Latest review: [`journal/2026-11-28.md`](journal/2026-11-28.md).
+Week of 23–27/11: three rule-based trades (oil rule, profit-taking on a stock above its consensus target, risk reduction in financials). Portfolio +3.1% vs CAC 40 +2.9%; the gap to the index since the start narrowed to −0.3 pt. Latest review: [`journal/2026-11-28.md`](journal/2026-11-28.md).
 
 ## Disclaimer
 Educational project in a simulated competition — not investment advice. Prices: Euronext Live. Risk figures: APTimum report provided by NextWise.
