@@ -34,6 +34,20 @@ def test_performance_log():
     assert abs(p["portfolio_value_eur"].iloc[0] - 50945.71) < 0.01
 
 
+def test_holdings_priced_at_last_log_date():
+    """Holdings prices and the performance log must be updated together (same last date)."""
+    h = pd.read_csv(DATA / "holdings.csv")
+    p = pd.read_csv(DATA / "performance_log.csv", parse_dates=["date"])
+    assert pd.to_datetime(h["price_date"]).max() == p["date"].max(), "holdings and performance log are not on the same date"
+
+
+def test_holdings_value_matches_last_log_value():
+    """Holdings (shares x price + cash) must reproduce the last NextWise value in the log."""
+    h = holdings()
+    p = pd.read_csv(DATA / "performance_log.csv")
+    assert abs(h["value"].sum() - p["portfolio_value_eur"].iloc[-1]) < 1.0
+
+
 def test_holdings_match_transactions():
     t = pd.read_csv(DATA / "transactions.csv")
     t["ticker"] = t["ticker"].str.replace(".PA", "", regex=False)

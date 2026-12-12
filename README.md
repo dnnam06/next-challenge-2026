@@ -44,7 +44,7 @@ The contest rewards risk-adjusted return and low concentration as much as raw pe
 | `docs/methodology.md` | Objective, construction, standing rules, scenario table |
 | `journal/` | Weekly reviews: market, decisions, lessons |
 | `reports/` | Monthly ranking reports |
-| `excel/` | Analysis workbooks and the live tracker |
+| `excel/` | Analysis workbooks `01`, `02`, `04`, `05` (fixed studies of Jan–Oct 2026 data, not updated) and the live tracker `03` (rebuilt from the CSV files) |
 | `scripts/` | Rebuild the workbooks and charts; daily update script |
 | `tests/` | Data-consistency checks and a dashboard smoke test |
 
@@ -53,6 +53,8 @@ The contest rewards risk-adjusted return and low concentration as much as raw pe
 pip install -r requirements.txt
 streamlit run app.py                 # dashboard
 python scripts/make_charts.py        # README charts
+python scripts/readme_snapshot.py    # numbers for the README "At a glance" table
+python scripts/build_live_tracker.py # rebuild excel/03_Live_Tracker.xlsx from the CSV files
 pytest                               # tests
 ```
 
