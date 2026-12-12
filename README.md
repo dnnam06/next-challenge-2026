@@ -6,18 +6,18 @@ Personal project for the **NextWise Next Challenge**, a student stock-market com
 
 ![Dashboard](docs/img/dashboard.png)
 
-## At a glance (27/11/2026)
+## At a glance (11/12/2026)
 
 | | Portfolio | Reference |
 |---|---|---|
-| Value (NextWise) | **€52,770.27** | start €50,945.71 |
-| Return since 05/10 | **+3.58%** | CAC 40 +3.92% |
-| Week of 23–27/11 | **+3.1%** | CAC 40 +2.5% |
-| Ex-ante volatility (APTimum, 23/11) | **9.2%** | benchmark 11.7% |
-| Beta (APTimum, 23/11) | **0.58** | 1.00 |
-| HHI, ETFs looked through | **3.8%** | down from 4.8% at the end of October |
-| US tech sell-off scenario | **−3.9%** | benchmark −14.7% |
-| Ranking (November, provisional) | Next Challenge 27th · Euronext Trading Game **5th** | |
+| Value (NextWise) | **€53,594.67** | start €50,945.71 |
+| Return since 05/10 | **+5.20%** | CAC 40 +4.87% |
+| Week of 07–11/12 | **−0.79%** | CAC 40 −1.40% |
+| Ex-ante volatility (APTimum, 30/11) | **8.6%** | benchmark 11.5% |
+| Beta (APTimum, 30/11) | **0.57** | 1.00 |
+| HHI, ETFs looked through | **3.7%** | down from 4.8% at the end of October |
+| US tech sell-off scenario | **−3.6%** | benchmark −14.4% |
+| Ranking (November, final) | Next Challenge 27th · Euronext Trading Game **5th** | |
 | Lines | 23 (18 stocks, 5 ETFs) | all contest rules met |
 
 ![Performance vs CAC 40](docs/img/performance.png)
@@ -63,7 +63,7 @@ python scripts/update_day.py --date 2026-11-23 --value 51234.56 --cac 7950.12 --
 `prices_*.csv` has two columns, `ticker,price` (closing prices shown on NextWise). The script updates the holdings and the performance log, then prints the contest-rule checks.
 
 ## Status
-Week of 23–27/11: three rule-based trades (oil rule, profit-taking on a stock above its consensus target, risk reduction in financials). Portfolio +3.1% vs CAC 40 +2.9%; the gap to the index since the start narrowed to −0.3 pt. Latest review: [`journal/2026-11-28.md`](journal/2026-11-28.md).
+Weeks of 30/11–04/12 and 07–11/12: two sales to lower volatility (KBC and Crédit Agricole, 03/12), a bond ETF bought with the proceeds (IEAC, filled 07/12), then no trades while the Fed raised rates by 25 bp (09/12) and AI-financing worries hit markets (10–11/12). Portfolio −0.79% vs CAC 40 −1.40% in the week of 07–11/12; +5.20% vs +4.87% since the start. Latest weekly review: [`journal/2026-11-28.md`](journal/2026-11-28.md) (reviews for December still to be written).
 
 ## Disclaimer
 Educational project in a simulated competition — not investment advice. Prices: Euronext Live. Risk figures: APTimum report provided by NextWise.
