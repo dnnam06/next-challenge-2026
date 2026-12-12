@@ -33,3 +33,7 @@ date,portfolio_value_eur,cac40_close,note
 2026-12-03,53721.00,8365.59,"NextWise value at close (sold KBC 9 and Credit Agricole 71; CAC +0.08%, Euronext)"
 2026-12-04,54019.15,8347.40,"NextWise value at close (no trades; IEAC order not filled; CAC -0.22%, Euronext)"
 2026-12-07,53991.91,8346.75,"NextWise value at close (bought IEAC 18 at 117.60; CAC -0.01%, Euronext)"
+2026-12-08,53963.96,8310.46,"NextWise value at close (no trades; CAC -0.43%, Euronext)"
+2026-12-09,54108.46,8375.78,"NextWise value at close (no trades; Fed +25bp announced after Paris close; CAC +0.79%, Euronext)"
+2026-12-10,53646.43,8260.81,"NextWise value at close (no trades; CAC -1.37%, Euronext)"
+2026-12-11,53594.67,8230.29,"NextWise value at close (no trades; CAC -0.37%, Euronext)"
