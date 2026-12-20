@@ -20,3 +20,27 @@ report_date,id,measure,portfolio,benchmark,format
 2026-11-30,s_euro10,Scenario: European equities -10%,-0.0477,-0.0684,pct
 2026-11-30,s_sov,Scenario: 2010 euro sovereign crisis,-0.0886,-0.0785,pct
 2026-11-30,rbeta,"Realised beta vs CAC 40 (21 sessions, 04/11–02/12)",0.73,,num
+2026-12-14,vol,"Volatility (ex-ante, annualised)",0.082,0.118,pct
+2026-12-14,beta,Beta,0.5,1.0,num
+2026-12-14,sysbeta,Systematic beta,0.51,1.0,num
+2026-12-14,var1,"VaR 99%, 1 day",0.015,0.021,pct
+2026-12-14,var20,"VaR 99%, 20 days",0.063,0.059,pct
+2026-12-14,cvar20,"Conditional VaR 99%, 20 days",0.084,0.12,pct
+2026-12-14,te,Tracking error vs benchmark,0.082,,pct
+2026-12-14,corr,Correlation with benchmark,0.72,,num
+2026-12-14,hhi,HHI (each ETF counted as one line),0.052,0.014,pct
+2026-12-14,neff,Effective number of securities,19.3,69.0,num
+2026-12-14,dr,Diversification ratio,2.18,,num
+2026-12-14,nsec,Number of securities,23,1339,int
+2026-12-14,maxw,Largest line,0.088,,pct
+2026-12-14,sum5,Sum of lines above 5%,0.352,,pct
+2026-12-14,s_covid,Scenario: Covid crash 2020,-0.1823,-0.31,pct
+2026-12-14,s_gfc,Scenario: 2008 financial crisis,-0.171,-0.2845,pct
+2026-12-14,s_sov,Scenario: 2010 euro sovereign crisis,-0.0779,-0.0814,pct
+2026-12-14,s_euro10,Scenario: European equities -10%,-0.0437,-0.0699,pct
+2026-12-14,s_na10,Scenario: North America equities -10%,-0.0099,-0.0492,pct
+2026-12-14,s_asia,Scenario: 1997 Asian crisis,-0.0266,-0.0895,pct
+2026-12-14,s_russia,Scenario: 1998 Russian default,-0.1146,-0.2147,pct
+2026-12-14,s_911,Scenario: 9/11 attacks,-0.0784,-0.1655,pct
+2026-12-14,s_worldcom,Scenario: 2002 WorldCom,-0.1263,-0.1989,pct
+2026-12-14,s_mortgage,Scenario: 2007 mortgage crisis,-0.0349,-0.0558,pct

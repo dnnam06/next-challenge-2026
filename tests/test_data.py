@@ -62,3 +62,11 @@ def test_risk_report():
     r = pd.read_csv(DATA / "risk_aptimum.csv")
     assert {"report_date", "id", "measure", "portfolio", "benchmark", "format"} <= set(r.columns)
     assert "beta" in set(r["id"])
+
+
+def test_risk_report_latest_is_complete():
+    r = pd.read_csv(DATA / "risk_aptimum.csv")
+    assert r["report_date"].max() == "2026-12-14"
+    latest = r[r["report_date"] == "2026-12-14"].set_index("id")
+    assert {"vol", "beta", "hhi", "neff", "nsec"} <= set(latest.index)
+    assert latest.loc["hhi", "portfolio"] > latest.loc["hhi", "benchmark"]

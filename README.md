@@ -6,19 +6,21 @@ Personal project for the **NextWise Next Challenge**, a student stock-market com
 
 ![Dashboard](docs/img/dashboard.png)
 
-## At a glance (11/12/2026)
+## At a glance (18/12/2026)
 
 | | Portfolio | Reference |
 |---|---|---|
-| Value (NextWise) | **€53,594.67** | start €50,945.71 |
-| Return since 05/10 | **+5.20%** | CAC 40 +4.87% |
-| Week of 07–11/12 | **−0.79%** | CAC 40 −1.40% |
-| Ex-ante volatility (APTimum, 30/11) | **8.6%** | benchmark 11.5% |
-| Beta (APTimum, 30/11) | **0.57** | 1.00 |
-| HHI, ETFs looked through | **3.7%** | down from 4.8% at the end of October |
-| US tech sell-off scenario | **−3.6%** | benchmark −14.4% |
+| Value (NextWise) | **€53,783.04** | start €50,945.71 |
+| Return since 05/10 | **+5.57%** | CAC 40 +3.90% |
+| Week of 14–18/12 | **+0.35%** | CAC 40 −0.92% |
+| Ex-ante volatility (APTimum, 14/12) | **8.2%** | benchmark 11.8% |
+| Beta (APTimum, 14/12) | **0.50** | 1.00 |
+| HHI (APTimum, 14/12, each ETF counted as one line) | **5.2%** | benchmark 1.4% · 3.7% under the 30/11 method |
+| Covid-2020 stress scenario (APTimum, 14/12) | **−18.2%** | benchmark −31.0% |
 | Ranking (November, final) | Next Challenge 27th · Euronext Trading Game **5th** | |
 | Lines | 23 (18 stocks, 5 ETFs) | all contest rules met |
+
+**About HHI.** The two APTimum reports do not count it the same way: the 30/11 report gave 3.7% (effective number of securities 27.3), the 14/12 report 5.2% (19.3) with no trade in between. The jump comes from the method, not from the portfolio. Reconstructing the 30/11 figure line by line is only possible if equity funds are looked through (30 effective names each) and the bond fund counts as one line. Applying the three candidate methods to the 18/12 portfolio gives **5.2%**, **3.8%** and **2.9%** (the last is the method described by NextWise by email on 17/12, with every fund looked through and cash excluded). A rebalancing that lowers HHI under all three methods is being prepared; see `journal/2026-12-19.md`.
 
 ![Performance vs CAC 40](docs/img/performance.png)
 
@@ -39,7 +41,7 @@ The contest rewards risk-adjusted return and low concentration as much as raw pe
 | `data/portfolio/holdings.csv` | Current lines: shares, average cost, last price, sector, role |
 | `data/portfolio/transactions.csv` | Every order, free share and dividend, with the reason |
 | `data/portfolio/performance_log.csv` | NextWise value and CAC 40 close at each update |
-| `data/portfolio/risk_aptimum.csv` | Latest APTimum risk report (official risk figures) |
+| `data/portfolio/risk_aptimum.csv` | APTimum risk reports (30/11 and 14/12), one block per report date |
 | `data/prices/` | Daily Euronext closes, January–September 2026 |
 | `docs/methodology.md` | Objective, construction, standing rules, scenario table |
 | `journal/` | Weekly reviews: market, decisions, lessons |
@@ -65,7 +67,7 @@ python scripts/update_day.py --date 2026-11-23 --value 51234.56 --cac 7950.12 --
 `prices_*.csv` has two columns, `ticker,price` (closing prices shown on NextWise). The script updates the holdings and the performance log, then prints the contest-rule checks.
 
 ## Status
-Weeks of 30/11–04/12 and 07–11/12: two sales to lower volatility (KBC and Crédit Agricole, 03/12), a bond ETF bought with the proceeds (IEAC, filled 07/12), then no trades while the Fed raised rates by 25 bp (09/12) and AI-financing worries hit markets (10–11/12). Portfolio −0.79% vs CAC 40 −1.40% in the week of 07–11/12; +5.20% vs +4.87% since the start. Latest weekly review: [`journal/2026-11-28.md`](journal/2026-11-28.md) (reviews for December still to be written).
+Weeks of 30/11–04/12 and 07–11/12: two sales to lower volatility (KBC and Crédit Agricole, 03/12), a bond ETF bought with the proceeds (IEAC, filled 07/12), then no trades. Week of 14–18/12: still no trade, while the ECB raised its deposit rate to 2.75% (17/12), the Bank of England held at 4% on a 5–4 vote and the Bank of Japan went to 1.5%. Portfolio +0.35% vs CAC 40 −0.92% in the week of 14–18/12; +5.57% vs +3.90% since the start. The new APTimum report (14/12) shows lower volatility and beta than on 30/11 and a higher HHI because of a change of method. Latest weekly review: [`journal/2026-12-19.md`](journal/2026-12-19.md).
 
 ## Disclaimer
 Educational project in a simulated competition — not investment advice. Prices: Euronext Live. Risk figures: APTimum report provided by NextWise.

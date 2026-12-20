@@ -37,3 +37,8 @@ date,portfolio_value_eur,cac40_close,note
 2026-12-09,54108.46,8375.78,"NextWise value at close (no trades; Fed +25bp announced after Paris close; CAC +0.79%, Euronext)"
 2026-12-10,53646.43,8260.81,"NextWise value at close (no trades; CAC -1.37%, Euronext)"
 2026-12-11,53594.67,8230.29,"NextWise value at close (no trades; CAC -0.37%, Euronext)"
+2026-12-14,53713.81,8216.08,"NextWise value at close (no trades; CAC -0.17%, Euronext)"
+2026-12-15,53390.59,8124.02,"NextWise value at close (no trades; CAC -1.12%, Euronext)"
+2026-12-16,53036.24,8012.95,"NextWise value at close (no trades; CAC -1.37%, Euronext)"
+2026-12-17,53239.86,8074.45,"NextWise value at close (no trades; ECB +25bp; CAC +0.77%, Euronext)"
+2026-12-18,53783.04,8154.31,"NextWise value at close (no trades; CAC +0.99%, Euronext; week -0.92%)"

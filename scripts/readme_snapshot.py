@@ -27,10 +27,15 @@ def main():
     h["value"] = h["shares"] * h["last_price"]
     lines = h[h["ticker"] != "CASH"].copy()
     lines["w"] = lines["value"] / h["value"].sum()
-    r = pd.read_csv(PORT / "risk_aptimum.csv").set_index("id")
+    r_all = pd.read_csv(PORT / "risk_aptimum.csv")
+    # latest value of each measure (older reports stay in the file as history)
+    r = r_all.sort_values("report_date", kind="stable").groupby("id").tail(1).set_index("id")
 
     def risk(i, bench=False):
         return r.loc[i, "benchmark" if bench else "portfolio"]
+
+    def when(i):
+        return pd.to_datetime(r.loc[i, "report_date"]).strftime("%d/%m")
 
     print(f"## At a glance ({last:%d/%m/%Y})\n")
     print("| | Portfolio | Reference |\n|---|---|---|")
@@ -38,11 +43,10 @@ def main():
     print(f"| Return since {p.index[0]:%d/%m} | **{v.iloc[-1] / start_v - 1:+.2%}** | CAC 40 {c.iloc[-1] / start_c - 1:+.2%} |")
     wk = f"{monday:%d}–{last:%d/%m}"
     print(f"| Week of {wk} | **{v.iloc[-1] / prev['portfolio_value_eur'] - 1:+.2%}** | CAC 40 {c.iloc[-1] / prev['cac40_close'] - 1:+.2%} |")
-    d = pd.to_datetime(r["report_date"].iloc[0]).strftime("%d/%m")
-    print(f"| Ex-ante volatility (APTimum, {d}) | **{risk('vol'):.1%}** | benchmark {risk('vol', True):.1%} |")
-    print(f"| Beta (APTimum, {d}) | **{risk('beta'):.2f}** | 1.00 |")
-    print(f"| HHI, ETFs looked through | **{risk('hhi'):.1%}** | |")
-    print(f"| US tech sell-off scenario | **{risk('s_tech'):.1%}** | benchmark {risk('s_tech', True):.1%} |")
+    print(f"| Ex-ante volatility (APTimum, {when('vol')}) | **{risk('vol'):.1%}** | benchmark {risk('vol', True):.1%} |")
+    print(f"| Beta (APTimum, {when('beta')}) | **{risk('beta'):.2f}** | 1.00 |")
+    print(f"| HHI (APTimum, {when('hhi')}, each ETF = one line) | **{risk('hhi'):.1%}** | benchmark {risk('hhi', True):.1%} |")
+    print(f"| Covid-2020 scenario (APTimum, {when('s_covid')}) | **{risk('s_covid'):.1%}** | benchmark {risk('s_covid', True):.1%} |")
     print(f"| Lines | {len(lines)} ({(lines['type'] == 'Stock').sum()} stocks, {(lines['type'] == 'ETF').sum()} ETFs) | |")
     print(f"\nLargest line: {lines.loc[lines['w'].idxmax(), 'name']} {lines['w'].max():.1%}; "
           f"sum of lines above 5%: {lines.loc[lines['w'] > 0.05, 'w'].sum():.1%}")

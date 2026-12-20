@@ -10,7 +10,7 @@ The NextWise Next Challenge ranks portfolios on more than raw return. The Octobe
 |---|---|---|
 | Gross performance | Return since the start | About +1.4% of extra return was worth only ~0.5 point |
 | Risk-adjusted performance | Return per unit of volatility | The largest gap to the leader in October |
-| HHI (concentration, ETFs looked through) | Many small, unrelated exposures | Worth a full point on its own |
+| HHI (concentration; how funds are counted is not published) | Many small, unrelated exposures | Worth a full point on its own |
 | Sectors, diversification ratio, UCITS 5/10/40 | Breadth and contest compliance | Must stay "OK" at all times |
 
 The strategy therefore targets **low volatility, low concentration and steady return**, accepting that the portfolio will lag the CAC 40 in strong rallies.
@@ -20,7 +20,7 @@ The strategy therefore targets **low volatility, low concentration and steady re
 1. **Universe analysis** (`excel/01_…`): return, volatility, beta, drawdown and correlation for the 40 CAC 40 stocks, January–September 2026.
 2. **Allocation tests** (`excel/02_…`, `scripts/allocation_methods_oos_test.py`): equal weight, inverse volatility, minimum variance and maximum Sharpe, fitted on January–June and tested on July–September.
 3. **Selection**: low-beta, low-correlation stocks across sectors, plus broad equity ETFs (world, Europe, emerging markets) and a short-dated euro government bond ETF.
-4. **Look-through effect**: NextWise splits ETFs into their underlying holdings when it computes HHI, so a broad ETF adds weight without adding concentration. This is why the largest line is a world ETF.
+4. **Look-through effect**: NextWise's scoring FAQ says that securities inside ETFs count for HHI, so a broad ETF adds weight without adding much concentration; this is why the largest line is a world ETF. The APTimum report of 14/12 counts each ETF as one line instead (HHI 5.2% vs 3.7% on 30/11 with no trade in between), so I now compute HHI three ways and look for changes that lower it under all of them (see `journal/2026-12-19.md`).
 
 ## 3. Standing rules
 

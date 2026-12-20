@@ -219,6 +219,10 @@ with tab_r:
     apt_file = DATA / "portfolio" / "risk_aptimum.csv"
     if apt_file.exists():
         apt = pd.read_csv(apt_file)
+        # latest value of each measure; older reports stay in the file as history
+        order = apt.drop_duplicates("id")["id"]
+        apt = (apt.sort_values("report_date", kind="stable").groupby("id").tail(1)
+               .set_index("id").loc[order].reset_index())
 
         def fmt(v, f):
             if pd.isna(v):
@@ -228,11 +232,15 @@ with tab_r:
         apt["Portfolio"] = [fmt(v, f) for v, f in zip(apt["portfolio"], apt["format"])]
         apt["Benchmark"] = [fmt(v, f) for v, f in zip(apt["benchmark"], apt["format"])]
         st.subheader("Official risk report (APTimum)")
-        st.dataframe(apt[["measure", "Portfolio", "Benchmark"]].rename(columns={"measure": "Measure"}),
+        apt["As of"] = pd.to_datetime(apt["report_date"]).dt.strftime("%d/%m")
+        st.dataframe(apt[["measure", "Portfolio", "Benchmark", "As of"]].rename(columns={"measure": "Measure"}),
                      hide_index=True, width="stretch")
-        st.caption(f"Source: APTimum market risk report provided by NextWise, {apt['report_date'].iloc[0]}. "
-                   "ETFs are looked through. Benchmark = the contest's pooled composition of risky assets. "
-                   "The last row is measured on the portfolio's own NextWise values against the CAC 40.")
+        dates = ", ".join(sorted(apt["report_date"].unique(), reverse=True))
+        st.caption(f"Source: APTimum market risk reports provided by NextWise (latest value of each measure; "
+                   f"report dates: {dates}). The 30/11 report looked through ETFs for HHI; the 14/12 report counts "
+                   "each ETF as one line, which is why HHI rose from 3.7% to 5.2% without any trade. "
+                   "Benchmark = the contest's pooled composition of risky assets. "
+                   "Realised beta is measured on the portfolio's own NextWise values against the CAC 40.")
     with st.expander("Pro-forma estimate from historical prices (own calculation)"):
         st.dataframe(risk_measures(h, prices), hide_index=True, width="stretch")
         st.caption(f"Current weights applied to daily closes "
