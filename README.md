@@ -2,7 +2,7 @@
 
 Personal project for the **NextWise Next Challenge**, a student stock-market competition on Euronext (€50,000 virtual capital, 5 October 2026 → 9 April 2027). I build and manage a low-risk, diversified portfolio, monitor it with daily data and an external risk report, and document every decision.
 
-**Live dashboard:** _link to be added after deployment on Streamlit Community Cloud_
+**Live dashboard:** [zwocbzwotqvknf8clrygvh.streamlit.app](https://zwocbzwotqvknf8clrygvh.streamlit.app/)
 
 ![Dashboard](docs/img/dashboard.png)
 
