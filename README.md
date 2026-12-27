@@ -6,26 +6,26 @@ Personal project for the **NextWise Next Challenge**, a student stock-market com
 
 ![Dashboard](docs/img/dashboard.png)
 
-## At a glance (18/12/2026)
+## At a glance (24/12/2026)
 
 | | Portfolio | Reference |
 |---|---|---|
-| Value (NextWise) | **€53,783.04** | start €50,945.71 |
-| Return since 05/10 | **+5.57%** | CAC 40 +3.90% |
-| Week of 14–18/12 | **+0.35%** | CAC 40 −0.92% |
-| Ex-ante volatility (APTimum, 14/12) | **8.2%** | benchmark 11.8% |
-| Beta (APTimum, 14/12) | **0.50** | 1.00 |
-| HHI (APTimum, 14/12, each ETF counted as one line) | **5.2%** | benchmark 1.4% · 3.7% under the 30/11 method |
-| Covid-2020 stress scenario (APTimum, 14/12) | **−18.2%** | benchmark −31.0% |
+| Value (NextWise) | **€54,769.96** | start €50,945.71 |
+| Return since 05/10 | **+7.51%** | CAC 40 +6.81% |
+| Week of 21–24/12 | **+1.84%** | CAC 40 +2.79% |
+| Ex-ante volatility (APTimum, 24/12) | **8.2%** | benchmark 11.7% |
+| Beta (APTimum, 24/12) | **0.56** | 1.00 |
+| HHI (APTimum, 24/12, every fund looked through) | **2.3%** | benchmark 1.4% |
+| Covid-2020 stress scenario (APTimum, 24/12) | **−19.4%** | benchmark −30.9% |
 | Ranking (November, final) | Next Challenge 27th · Euronext Trading Game **5th** | |
-| Lines | 23 (18 stocks, 5 ETFs) | all contest rules met |
+| Lines | 24 (17 stocks, 7 ETFs) | all contest rules met |
 
-**About HHI.** The two APTimum reports do not count it the same way: the 30/11 report gave 3.7% (effective number of securities 27.3), the 14/12 report 5.2% (19.3) with no trade in between. The jump comes from the method, not from the portfolio. Reconstructing the 30/11 figure line by line is only possible if equity funds are looked through (30 effective names each) and the bond fund counts as one line. Applying the three candidate methods to the 18/12 portfolio gives **5.2%**, **3.8%** and **2.9%** (the last is the method described by NextWise by email on 17/12, with every fund looked through and cash excluded). A rebalancing that lowers HHI under all three methods is being prepared; see `journal/2026-12-19.md`.
+**About HHI.** The report gave 3.7–3.8% on 30/11 and 18/12, then 2.3% from 21/12, after 26 orders that split the largest stock lines and spread the bond part over three funds. Not all of the drop is real: since 21/12 the report also looks through bond funds (30 effective names each), which it did not do before. Measured the same way on both dates, my own calculation gives **2.9% → 2.3%** with every fund looked through, and **3.8% → 2.8%** with bond funds counted as one line. The 14/12 report (5.2%) counted each ETF as one line and is an outlier. Details: `journal/2026-12-26.md`.
 
 ![Performance vs CAC 40](docs/img/performance.png)
 
 ## Approach in one paragraph
-The contest rewards risk-adjusted return and low concentration as much as raw performance, so the portfolio combines low-beta European stocks from many sectors with broad ETFs (world, Europe, emerging markets) and a short-dated government bond ETF. Every trade must pass three checks (a concrete reason, the information read, a defined destination for the money), and a five-indicator scenario table, reviewed every weekday morning, says in advance what to do when bond yields, oil, AI stocks, volatility or inflation cross a threshold. Details: [`docs/methodology.md`](docs/methodology.md).
+The contest rewards risk-adjusted return and low concentration as much as raw performance, so the portfolio combines low-beta European stocks from many sectors with broad ETFs (world, Europe, emerging markets, Japan) and three euro bond ETFs (short government, inflation-linked, corporate). Every trade must pass three checks (a concrete reason, the information read, a defined destination for the money), and a five-indicator scenario table, reviewed every weekday morning, says in advance what to do when bond yields, oil, AI stocks, volatility or inflation cross a threshold. Details: [`docs/methodology.md`](docs/methodology.md).
 
 ## What this project shows
 - **Portfolio construction**: minimum-variance and inverse-volatility tests, in-sample vs out-of-sample (`excel/01–02`, `scripts/allocation_methods_oos_test.py`).
@@ -41,7 +41,7 @@ The contest rewards risk-adjusted return and low concentration as much as raw pe
 | `data/portfolio/holdings.csv` | Current lines: shares, average cost, last price, sector, role |
 | `data/portfolio/transactions.csv` | Every order, free share and dividend, with the reason |
 | `data/portfolio/performance_log.csv` | NextWise value and CAC 40 close at each update |
-| `data/portfolio/risk_aptimum.csv` | APTimum risk reports (30/11 and 14/12), one block per report date |
+| `data/portfolio/risk_aptimum.csv` | APTimum risk reports (30/11, 14/12, 18/12, 21/12, 23/12 and 24/12), one block per report date |
 | `data/prices/` | Daily Euronext closes, January–September 2026 |
 | `docs/methodology.md` | Objective, construction, standing rules, scenario table |
 | `journal/` | Weekly reviews: market, decisions, lessons |
@@ -67,7 +67,7 @@ python scripts/update_day.py --date 2026-11-23 --value 51234.56 --cac 7950.12 --
 `prices_*.csv` has two columns, `ticker,price` (closing prices shown on NextWise). The script updates the holdings and the performance log, then prints the contest-rule checks.
 
 ## Status
-Weeks of 30/11–04/12 and 07–11/12: two sales to lower volatility (KBC and Crédit Agricole, 03/12), a bond ETF bought with the proceeds (IEAC, filled 07/12), then no trades. Week of 14–18/12: still no trade, while the ECB raised its deposit rate to 2.75% (17/12), the Bank of England held at 4% on a 5–4 vote and the Bank of Japan went to 1.5%. Portfolio +0.35% vs CAC 40 −0.92% in the week of 14–18/12; +5.57% vs +3.90% since the start. The new APTimum report (14/12) shows lower volatility and beta than on 30/11 and a higher HHI because of a change of method. Latest weekly review: [`journal/2026-12-19.md`](journal/2026-12-19.md).
+After a quiet period (no trade between 08/12 and 18/12), the week of 21–24/12 was the most active so far: 30 orders in three days to lower concentration. HHI fell from 3.8% to 2.3% in the APTimum report, with volatility unchanged at 8.2% and beta up from 0.48 to 0.56. Two funds were added (euro inflation-linked government bonds and Japanese equities) and Michelin was sold. The portfolio gained 1.84% against 2.79% for the CAC 40 in a four-session rally; since the start it is at +7.51% vs +6.81%. No trade is planned before the December ranking. Latest weekly review: [`journal/2026-12-26.md`](journal/2026-12-26.md).
 
 ## Disclaimer
 Educational project in a simulated competition — not investment advice. Prices: Euronext Live. Risk figures: APTimum report provided by NextWise.

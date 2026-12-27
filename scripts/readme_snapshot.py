@@ -45,8 +45,8 @@ def main():
     print(f"| Week of {wk} | **{v.iloc[-1] / prev['portfolio_value_eur'] - 1:+.2%}** | CAC 40 {c.iloc[-1] / prev['cac40_close'] - 1:+.2%} |")
     print(f"| Ex-ante volatility (APTimum, {when('vol')}) | **{risk('vol'):.1%}** | benchmark {risk('vol', True):.1%} |")
     print(f"| Beta (APTimum, {when('beta')}) | **{risk('beta'):.2f}** | 1.00 |")
-    print(f"| HHI (APTimum, {when('hhi')}, each ETF = one line) | **{risk('hhi'):.1%}** | benchmark {risk('hhi', True):.1%} |")
-    print(f"| Covid-2020 scenario (APTimum, {when('s_covid')}) | **{risk('s_covid'):.1%}** | benchmark {risk('s_covid', True):.1%} |")
+    print(f"| HHI (APTimum, {when('hhi')}, every fund looked through) | **{risk('hhi'):.1%}** | benchmark {risk('hhi', True):.1%} |")
+    print(f"| Covid-2020 stress scenario (APTimum, {when('s_covid')}) | **{risk('s_covid'):.1%}** | benchmark {risk('s_covid', True):.1%} |")
     print(f"| Lines | {len(lines)} ({(lines['type'] == 'Stock').sum()} stocks, {(lines['type'] == 'ETF').sum()} ETFs) | |")
     print(f"\nLargest line: {lines.loc[lines['w'].idxmax(), 'name']} {lines['w'].max():.1%}; "
           f"sum of lines above 5%: {lines.loc[lines['w'] > 0.05, 'w'].sum():.1%}")

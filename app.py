@@ -124,7 +124,8 @@ def rule_checks(h: pd.DataFrame) -> pd.DataFrame:
 
 def cumulative_table(p: pd.DataFrame) -> pd.DataFrame:
     last, prev = p.iloc[-1], p.iloc[-2]
-    week_ref = p[p["date"] <= last["date"] - pd.Timedelta(days=7)]
+    monday = last["date"] - pd.Timedelta(days=last["date"].weekday())
+    week_ref = p[p["date"] < monday]                       # last update of the previous week
     week_ref = week_ref.iloc[-1] if len(week_ref) else p.iloc[0]
     first = p.iloc[0]
 
@@ -134,7 +135,7 @@ def cumulative_table(p: pd.DataFrame) -> pd.DataFrame:
     out = pd.DataFrame(
         {
             "Last update": [ch("portfolio_value_eur", prev), ch("cac40_close", prev)],
-            "About 1 week": [ch("portfolio_value_eur", week_ref), ch("cac40_close", week_ref)],
+            "This week": [ch("portfolio_value_eur", week_ref), ch("cac40_close", week_ref)],
             "Since start": [ch("portfolio_value_eur", first), ch("cac40_close", first)],
         },
         index=["My portfolio", "CAC 40"],
@@ -185,7 +186,7 @@ with right:
     st.dataframe(cum.style.format("{:+.2%}").map(
         lambda v: f"color: {'#1f8a4c' if v > 0 else '#c0392b' if v < 0 else 'inherit'}"),
         width="stretch")
-    st.caption("Cumulative, not annualised. “About 1 week” compares with the latest update at least 7 days earlier.")
+    st.caption("Cumulative, not annualised. “This week” compares with the last update of the previous week.")
     st.subheader("Contest rules")
     st.dataframe(rule_checks(h), hide_index=True, width="stretch")
 
@@ -237,8 +238,9 @@ with tab_r:
                      hide_index=True, width="stretch")
         dates = ", ".join(sorted(apt["report_date"].unique(), reverse=True))
         st.caption(f"Source: APTimum market risk reports provided by NextWise (latest value of each measure; "
-                   f"report dates: {dates}). The 30/11 report looked through ETFs for HHI; the 14/12 report counts "
-                   "each ETF as one line, which is why HHI rose from 3.7% to 5.2% without any trade. "
+                   f"report dates: {dates}). HHI was 3.7–3.8% on 30/11 and 18/12 and 2.3% from "
+                   "21/12, after the rebalancing; the reports since then also look through bond funds, so part of the drop "
+                   "is a change of method. The 14/12 figure (5.2%) counted each ETF as one line and is an outlier. "
                    "Benchmark = the contest's pooled composition of risky assets. "
                    "Realised beta is measured on the portfolio's own NextWise values against the CAC 40.")
     with st.expander("Pro-forma estimate from historical prices (own calculation)"):

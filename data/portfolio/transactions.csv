@@ -58,6 +58,36 @@ date,ticker,side,quantity,price,note
 2026-12-01,ML.PA,Sell,16,31.30,Half of Michelin: weakest outlook; reduce France tilt
 2026-12-01,KPN,Buy,116,4.36,Destination of the Michelin sale (Amsterdam-listed telecoms); amount EUR 505.99
 2026-12-02,HO.PA,Dividend,10,1.05,Dividend credited in cash (EUR 10.50)
-2026-12-03,KBC,Sell,9,110.35,"Volatility reduction: low-contribution line; amount EUR 993.15"
-2026-12-03,ACA,Sell,71,15.75,"Volatility reduction: low-contribution line; amount EUR 1117.90 (NextWise cash)"
+2026-12-03,KBC,Sell,9,110.35,Volatility reduction: low-contribution line; amount EUR 993.15
+2026-12-03,ACA,Sell,71,15.75,Volatility reduction: low-contribution line; amount EUR 1117.90 (NextWise cash)
 2026-12-07,IEAC,Buy,18,117.60,Replaced the unfilled 04/12 limit order; filled 07/12 10:00; amount EUR 2116.80 (all proceeds of the KBC and Credit Agricole sales)
+2026-12-21,BN.PA,Sell,8,65.22,Lower concentration (HHI): trim; amount EUR 521.76
+2026-12-21,ENGI.PA,Sell,21,25.68,Lower concentration (HHI): trim; amount EUR 539.28
+2026-12-21,HO.PA,Sell,3,273.50,Lower concentration (HHI): trim; amount EUR 820.50
+2026-12-21,AD,Sell,31,35.56,Lower concentration (HHI): trim; amount EUR 1102.36
+2026-12-21,LR.PA,Sell,2,136.90,Lower concentration (HHI): trim; amount EUR 273.80
+2026-12-21,TTE.PA,Sell,4,76.64,Lower concentration (HHI): trim; amount EUR 306.56
+2026-12-21,UNA,Sell,6,59.62,Lower concentration (HHI): trim; amount EUR 357.72
+2026-12-21,AI.PA,Sell,2,182.54,Lower concentration (HHI): trim; amount EUR 365.08
+2026-12-21,WKL,Sell,4,95.56,Lower concentration (HHI): trim; amount EUR 382.24
+2026-12-21,CAP.PA,Sell,4,128.90,Lower concentration (HHI): trim; amount EUR 515.60
+2026-12-21,ENX.PA,Sell,3,173.30,Lower concentration (HHI): trim; amount EUR 519.90
+2026-12-21,ORA.PA,Sell,41,16.7151,Lower concentration (HHI): trim; amount EUR 685.32
+2026-12-21,MTA,Sell,9,128.75,Lower concentration (HHI): trim; amount EUR 1158.75
+2026-12-21,KPN,Buy,294,4.6920,Destination of the 21/12 morning sales; amount EUR 1379.45
+2026-12-21,IEAC,Buy,10,117.84,Destination of the 21/12 morning sales; amount EUR 1178.40
+2026-12-21,AEEM,Buy,145,7.2580,Destination of the 21/12 morning sales; amount EUR 1052.41
+2026-12-21,SRG,Buy,121,5.9120,Destination of the 21/12 morning sales; amount EUR 715.35
+2026-12-21,CS.PA,Buy,15,47.12,Destination of the 21/12 morning sales; amount EUR 706.80
+2026-12-21,WPEA,Buy,189,7.1570,Destination of the 21/12 morning sales; amount EUR 1352.67
+2026-12-21,OR.PA,Buy,1,449.55,Destination of the 21/12 morning sales; amount EUR 449.55
+2026-12-21,ETZ,Buy,35,21.32,Destination of the 21/12 morning sales; amount EUR 746.20
+2026-12-21,ETZ,Sell,70,21.3750,Afternoon step: funds the emerging-markets top-up; amount EUR 1496.25
+2026-12-21,IEAC,Sell,9,117.76,Afternoon step: split bonds across three funds; amount EUR 1059.84
+2026-12-21,MTA,Sell,9,128.70,Afternoon step: split bonds across three funds; amount EUR 1158.30
+2026-12-21,AEEM,Buy,205,7.27,Destination of the STOXX 600 sale; amount EUR 1490.35
+2026-12-21,MTI,Buy,13,168.80,Amundi Euro Gov Inflation-Linked Bond (LU1650491282); new line; amount EUR 2194.40
+2026-12-22,WPEA,Sell,190,7.14,Bring the largest line below 10%; amount EUR 1356.60
+2026-12-22,PTPXE,Buy,35,39.5751,Amundi PEA Japan TOPIX (FR0013411980); new line; amount EUR 1385.13
+2026-12-23,ML.PA,Sell,17,33.05,Exit: 1% line; analyst downgrades; amount EUR 561.85
+2026-12-23,PTPXE,Buy,15,39.7053,Destination of the Michelin sale; amount EUR 595.58
