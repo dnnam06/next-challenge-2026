@@ -18,7 +18,17 @@ The strategy therefore targets **low volatility, low concentration and steady re
 ## 2. Construction
 
 1. **Universe analysis** (`excel/01_…`): return, volatility, beta, drawdown and correlation for the 40 CAC 40 stocks, January–September 2026.
-2. **Allocation tests** (`excel/02_…`, `scripts/allocation_methods_oos_test.py`): equal weight, inverse volatility, minimum variance and maximum Sharpe, fitted on January–June and tested on July–September.
+2. **Allocation tests** (`excel/02_…`, `scripts/allocation_methods_oos_test.py`): equal weight, inverse volatility, minimum variance and maximum Sharpe, fitted on January–June and tested on July–September. Results (prices only, no costs):
+
+   | Method | In sample, Jan–Sep: return / volatility | Out of sample, Jul–Sep: return / volatility / max drawdown |
+   |---|---|---|
+   | Equal weight | −2.1% / 14.9% | −5.0% / 11.7% / −9.3% |
+   | Inverse volatility | −1.4% / 14.0% | −5.3% / 11.0% / −9.1% |
+   | Minimum variance | +5.0% / 10.0% | **−2.8%** / **10.2%** / −7.4% |
+   | Maximum Sharpe | **+25.9%** / 12.9% | −3.9% / 10.6% / **−5.6%** |
+   | CAC 40 | −2.8% / 14.8% | −5.2% / 11.7% / −8.7% |
+
+   The maximum-Sharpe portfolio looks excellent on the data it was fitted on and loses money on the data it was not: past returns are a poor estimate of future ones. Minimum variance relies on the covariance matrix only, and its low volatility carried over better, which is why I used it to screen the stocks. One test period of three months is an indication, not a proof.
 3. **Selection**: low-beta, low-correlation stocks across sectors, plus broad equity ETFs (world, Europe, emerging markets, Japan) and three euro bond ETFs (short government, inflation-linked, corporate).
 4. **Look-through effect**: NextWise's scoring FAQ says that securities inside ETFs count for HHI, so a broad ETF adds weight without adding much concentration; this is why the largest line is a world ETF. APTimum has used three counting methods so far: equity funds looked through and bond funds as one line (30/11 and 18/12), each ETF as one line (14/12 only), and every fund looked through (since 21/12). I therefore compute HHI all three ways and look for changes that lower it under all of them (see `journal/2026-12-19.md` and `journal/2026-12-26.md`).
 

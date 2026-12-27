@@ -1,31 +1,86 @@
-import pandas as pd, numpy as np
+"""
+Compare four ways of weighting the 40 CAC 40 stocks, in sample and out of sample.
+
+Run from the repository root:
+    python scripts/allocation_methods_oos_test.py
+
+Method: weights are fitted on January-June 2026 and then held on July-September 2026,
+a period the optimiser has not seen. The in-sample table (fit and test on the whole
+January-September period) shows how flattering a back-test becomes when this is not done.
+Prices only (no dividends), daily rebalancing to the fitted weights, no transaction costs.
+"""
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
 from scipy.optimize import minimize
-dp=pd.read_excel('out.xlsx',sheet_name='Daily Prices',index_col=0).iloc[:,:41]
-px=dp.iloc[:,:40]; R=px.pct_change().dropna(); cac=dp.iloc[:,40].pct_change().dropna()
-sect=pd.read_excel('out.xlsx',sheet_name='Holdings').iloc[:40].set_index('Ticker')['Sector']
-def stats(w,R,m):
-    p=R@w; v=(1+p).prod()-1; vol=p.std()*np.sqrt(252); nav=(1+p).cumprod(); dd=(nav/nav.cummax()-1).min()
-    return f"ret {v:+.1%} vol {vol:.1%} mdd {dd:.1%} beta {np.cov(p,m)[0,1]/m.var():.2f}"
-def minvar(R,cap=0.08):
-    S=R.cov().values*1e4; n=S.shape[0]
-    r=minimize(lambda w:w@S@w,np.ones(n)/n,bounds=[(0,cap)]*n,constraints={'type':'eq','fun':lambda w:w.sum()-1},method='SLSQP')
-    return r.x
-def maxsh(R,cap=0.08):
-    mu=R.mean().values*1e2; S=R.cov().values*1e4;n=len(mu)
-    r=minimize(lambda w:-(w@mu)/np.sqrt(w@S@w),np.ones(n)/n,bounds=[(0,cap)]*n,constraints={'type':'eq','fun':lambda w:w.sum()-1},method='SLSQP')
-    return r.x
-n=40; ew=np.ones(n)/n; iv=1/R.std().values; iv/=iv.sum()
-mv=minvar(R); ms=maxsh(R)
-print("CAC40     ",stats(np.array([1.0]),cac.to_frame(),cac))
-for nm,w in [('EqualW',ew),('InvVol',iv),('MinVar',mv),('MaxSharpe',ms)]: print(f"{nm:10s}",stats(w,R,cac), f"n>0.5%:{(w>0.005).sum()}")
-# out-of-sample: fit on Jan-Jun, test Jul-Sep
-tr=R[R.index<'2026-07-01']; te=R[R.index>='2026-07-01']; mte=cac[cac.index>='2026-07-01']
-print("\nOOS Jul-Sep  CAC", f"{(1+mte).prod()-1:+.1%}")
-iv2=1/tr.std().values; iv2/=iv2.sum()
-for nm,w in [('EqualW',ew),('InvVol',iv2),('MinVar',minvar(tr)),('MaxSharpe',maxsh(tr))]: print(f"{nm:10s}",stats(w,te,mte))
-# momentum check: top10 H1 performers, return in Q3
-h1=(1+tr).prod()-1; top=h1.nlargest(10).index; bot=h1.nsmallest(10).index
-print("top10 H1 -> Q3", f"{((1+te[top]).prod()-1).mean():+.1%}", " bottom10 H1 -> Q3", f"{((1+te[bot]).prod()-1).mean():+.1%}")
-w=pd.Series(mv,index=R.columns); print("\nMinVar weights:",(w[w>0.005].sort_values(ascending=False)*100).round(1).to_dict()); print("MaxSh:",(pd.Series(ms,index=R.columns)[lambda s:s>0.005].sort_values(ascending=False)*100).round(1).to_dict())
-print("\nMinVar by sector:\n",(w.groupby(sect).sum()[lambda s:s>0.005].sort_values(ascending=False)*100).round(1).to_string())
-w2=pd.Series(iv,index=R.columns); print("\nInvVol top/bottom:",(w2.sort_values()*100).round(1).iloc[[0,1,2,-3,-2,-1]].to_dict())
+
+PRICES = Path(__file__).resolve().parents[1] / "data" / "prices"
+CAP = 0.08                 # maximum weight per stock in the optimised portfolios
+SPLIT = "2026-07-01"       # fit before this date, test from this date
+CAC40_STOCKS = (
+    "AC AI AIR MT CS BNP EN BVI CAP CA ACA BN DSY FGR ENGI EL ERF ENX RMS KER "
+    "OR LR MC ML ORA RI PUB RNO SAF SGO SAN SU GLE STLAP STMPA HO TTE URW VIE DG"
+).split()
+
+
+def load_returns() -> tuple[pd.DataFrame, pd.Series]:
+    """Daily returns of the 40 stocks and of the index."""
+    prices = pd.DataFrame({
+        t: pd.read_csv(PRICES / f"{t}.csv", parse_dates=["date"]).set_index("date")["close"]
+        for t in CAC40_STOCKS + ["CAC40"]
+    }).sort_index()
+    returns = prices.pct_change().dropna()
+    return returns[CAC40_STOCKS], returns["CAC40"]
+
+
+def optimise(objective, n: int) -> np.ndarray:
+    """Long-only weights that sum to 1, each at most CAP."""
+    result = minimize(objective, np.ones(n) / n, method="SLSQP", bounds=[(0, CAP)] * n,
+                      constraints={"type": "eq", "fun": lambda w: w.sum() - 1})
+    if not result.success:
+        raise RuntimeError(result.message)
+    return result.x
+
+
+def fit_weights(returns: pd.DataFrame) -> dict[str, np.ndarray]:
+    n = returns.shape[1]
+    mean = returns.mean().values * 1e2          # scaled so that the solver converges well
+    cov = returns.cov().values * 1e4
+    inverse_vol = 1 / returns.std().values
+    return {
+        "Equal weight": np.ones(n) / n,
+        "Inverse volatility": inverse_vol / inverse_vol.sum(),
+        "Minimum variance": optimise(lambda w: w @ cov @ w, n),
+        "Maximum Sharpe": optimise(lambda w: -(w @ mean) / np.sqrt(w @ cov @ w), n),
+    }
+
+
+def statistics(daily: pd.Series, market: pd.Series) -> dict[str, str]:
+    value = (1 + daily).cumprod()
+    return {
+        "Return": f"{value.iloc[-1] - 1:+.1%}",
+        "Volatility": f"{daily.std() * np.sqrt(252):.1%}",
+        "Max drawdown": f"{(value / value.cummax() - 1).min():.1%}",
+        "Beta": f"{daily.cov(market) / market.var():.2f}",
+    }
+
+
+def compare(weights: dict, returns: pd.DataFrame, market: pd.Series) -> pd.DataFrame:
+    rows = {name: statistics(returns @ w, market) for name, w in weights.items()}
+    rows["CAC 40"] = statistics(market, market)
+    return pd.DataFrame(rows).T
+
+
+def main():
+    returns, market = load_returns()
+    train, test = returns[returns.index < SPLIT], returns[returns.index >= SPLIT]
+
+    print("In sample: fitted and tested on January-September 2026")
+    print(compare(fit_weights(returns), returns, market).to_string())
+    print("\nOut of sample: fitted on January-June, tested on July-September 2026")
+    print(compare(fit_weights(train), test, market[test.index]).to_string())
+
+
+if __name__ == "__main__":
+    main()

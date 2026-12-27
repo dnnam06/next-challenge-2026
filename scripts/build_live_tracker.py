@@ -21,6 +21,8 @@ red=PatternFill("solid",fgColor="F8CBAD"); grn=PatternFill("solid",fgColor="C6EF
 #   python scripts/build_live_tracker.py
 from pathlib import Path
 import pandas as pd
+_r=pd.read_csv(Path(__file__).resolve().parents[1]/"data"/"portfolio"/"risk_aptimum.csv",parse_dates=["report_date"])
+_apt_date=_r.loc[_r["id"]=="vol","report_date"].max(); _apt=_r[_r["report_date"]==_apt_date].set_index("id")["portfolio"]  # latest full report
 
 ROOT = Path(__file__).resolve().parents[1]
 PORT = ROOT / "data" / "portfolio"
@@ -196,8 +198,8 @@ for r in range(2,LOG+2):
     for col,fm in [(4,'0.00%'),(5,'0.00%'),(6,'0.00%;[Red]-0.00%'),(7,'0.00%;[Red]-0.00%'),(8,'#,##0.00'),(9,'0.00%'),(10,'+0.00%;[Red]-0.00%')]: wl.cell(r,col).number_format=fm
 W(wl,{"A":12,"B":20,"C":12,"D":13,"E":13,"F":13,"G":13,"H":14,"I":11,"J":12,"K":44}); wl.freeze_panes="A2"
 ch=LineChart(); ch.title="Cumulative return: portfolio vs CAC 40"; ch.height=8; ch.width=18
-ch.add_data(Reference(wl,min_col=6,max_col=7,min_row=1,max_row=LOG+1),titles_from_data=True)
-ch.set_categories(Reference(wl,min_col=1,min_row=2,max_row=LOG+1)); ch.y_axis.number_format='0%'; ch.x_axis.number_format="dd/mm"; ch.y_axis.majorGridlines=None
+ch.add_data(Reference(wl,min_col=6,max_col=7,min_row=1,max_row=len(_log)+1),titles_from_data=True)
+ch.set_categories(Reference(wl,min_col=1,min_row=2,max_row=len(_log)+1)); ch.y_axis.number_format='0%'; ch.x_axis.number_format="dd/mm"; ch.y_axis.majorGridlines=None
 ch.series[0].graphicalProperties.line.solidFill="17365D"; ch.series[1].graphicalProperties.line.solidFill="ED7D31"
 wl.add_chart(ch,"M2")
 PR=f"'Performance Log'!$D$3:$D${LOG+1}"; MR=f"'Performance Log'!$E$3:$E${LOG+1}"
@@ -213,8 +215,8 @@ db=[
 ("Portfolio return (Performance Log)",f"=IFERROR(LOOKUP(2,1/('Performance Log'!F2:F{LOG+1}<>\"\"),'Performance Log'!F2:F{LOG+1}),\"\")",'0.00%;[Red]-0.00%',"Uses NextWise values you log"),
 ("Max drawdown (log)",f"=IFERROR(MIN('Performance Log'!I2:I{LOG+1}),\"\")",'0.00%',""),
 ("Observations in log",f"=COUNT({PR})",'0',"Risk stats need ≥ 10 observations"),
-("Volatility (annualized, log)",f'=IF(B9<10,"n/a",_xlfn.STDEV.S({PR})*SQRT(252))','0.00%',"Assumes daily log entries"),
-("Sharpe (annualized, log)",f'=IF(B9<10,"n/a",(AVERAGE({PR})-((1+B13)^(1/252)-1))/_xlfn.STDEV.S({PR})*SQRT(252))','0.00',"Contest metric"),
+("Volatility (annualized, log)",f'=IF(B9<10,"n/a",_xlfn.STDEV.S({PR})*SQRT(252))','0.00%',"Approximate: a few October sessions are missing from the log"),
+("Sharpe (annualized, log)",f'=IF(B9<10,"n/a",(AVERAGE({PR})-((1+B13)^(1/252)-1))/_xlfn.STDEV.S({PR})*SQRT(252))','0.00',"Annualised from less than 3 months: not a forecast"),
 ("Beta vs CAC 40 (log)",f'=IF(B9<10,"n/a",_xlfn.COVARIANCE.S({PR},{MR})/_xlfn.VAR.S({MR}))','0.00',""),
 ("Risk-free rate (input)",0.02,'0.00%',"Placeholder 2%"),
 ("Rules status",f"=IF(COUNTIF('Rules Check'!D2:D7,\"BREACH\")=0,\"All OK\",\"BREACH – see Rules Check\")",'@',"Contest + UCITS 5/10/40"),
@@ -222,10 +224,10 @@ db=[
 ("Largest line",f"=INDEX(Holdings!A2:A{NR+1},MATCH(MAX(Holdings!L2:L{NR+1}),Holdings!L2:L{NR+1},0))",'@',f"=TEXT(MAX(Holdings!L2:L{NR+1}),\"0.00%\")"),
 ("Sum of lines > 5%","='Rules Check'!C6",'0.00%',"Limit 40%"),
 ("HHI","='Rules Check'!C8",'0.0000',"Lower = better"),
-("Cash weight","='Rules Check'!C10",'0.00%',"Target ≈ 3–6%"),
+("Cash weight","='Rules Check'!C10",'0.00%',"Kept close to zero; the bond ETFs are the buffer"),
 ("Best line (P&L %)",f"=INDEX(Holdings!A2:A{NR+1},MATCH(MAX(Holdings!K2:K{NR+1}),Holdings!K2:K{NR+1},0))",'@',f"=TEXT(MAX(Holdings!K2:K{NR+1}),\"+0.0%;-0.0%\")"),
 ("Worst line (P&L %)",f"=INDEX(Holdings!A2:A{NR+1},MATCH(MIN(Holdings!K2:K{NR+1}),Holdings!K2:K{NR+1},0))",'@',f"=TEXT(MIN(Holdings!K2:K{NR+1}),\"+0.0%;-0.0%\")"),
-("Ex-ante risk (Jan–Sep 2026 data)","8.6% vol · β 0.57",'@',"APTimum report of 30/11/2026 (static)"),
+("Ex-ante risk (APTimum)",f"{_apt['vol']:.1%} vol · β {_apt['beta']:.2f}",'@',f"Report of {_apt_date:%d/%m/%Y}"),
 ]
 for i,(a,v,fm,n) in enumerate(db,start=2):
     wd.cell(i,1,a).font=F(b=True,color=NAVY); c=wd.cell(i,2,v); c.number_format=fm; c.alignment=Alignment(horizontal="right"); c.font=F()
@@ -244,8 +246,8 @@ bc.add_data(Reference(wh,min_col=11,min_row=1,max_row=N+1),titles_from_data=True
 bc.y_axis.number_format='0%'; bc.series[0].graphicalProperties.solidFill="5B9BD5"; bc.y_axis.majorGridlines=None
 wd.add_chart(bc,"E21")
 lc=LineChart(); lc.title="Cumulative return vs CAC 40"; lc.height=9; lc.width=13
-lc.add_data(Reference(wl,min_col=6,max_col=7,min_row=1,max_row=LOG+1),titles_from_data=True)
-lc.set_categories(Reference(wl,min_col=1,min_row=2,max_row=LOG+1)); lc.y_axis.number_format='0%'; lc.x_axis.number_format="dd/mm"
+lc.add_data(Reference(wl,min_col=6,max_col=7,min_row=1,max_row=len(_log)+1),titles_from_data=True)
+lc.set_categories(Reference(wl,min_col=1,min_row=2,max_row=len(_log)+1)); lc.y_axis.number_format='0%'; lc.x_axis.number_format="dd/mm"; lc.x_axis.delete=False; lc.y_axis.delete=False; lc.x_axis.tickLblPos="low"
 lc.series[0].graphicalProperties.line.solidFill="17365D"; lc.series[1].graphicalProperties.line.solidFill="ED7D31"
 wd.add_chart(lc,"M2")
 

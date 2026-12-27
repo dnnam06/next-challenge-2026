@@ -29,7 +29,7 @@ Personal project for the **NextWise Next Challenge**, a student stock-market com
 The contest rewards risk-adjusted return and low concentration as much as raw performance, so the portfolio combines low-beta European stocks from many sectors with broad ETFs (world, Europe, emerging markets, Japan) and three euro bond ETFs (short government, inflation-linked, corporate). Every trade must pass three checks (a concrete reason, the information read, a defined destination for the money), and a five-indicator scenario table, reviewed every weekday morning, says in advance what to do when bond yields, oil, AI stocks, volatility or inflation cross a threshold. Details: [`docs/methodology.md`](docs/methodology.md).
 
 ## What this project shows
-- **Portfolio construction**: minimum-variance and inverse-volatility tests, in-sample vs out-of-sample (`excel/01–02`, `scripts/allocation_methods_oos_test.py`).
+- **Portfolio construction**: four allocation methods compared in and out of sample. Maximum Sharpe went from **+25.9%** on the data it was fitted on to **−3.9%** on unseen data; minimum variance kept the lowest volatility (10.2% vs 11.7% for the CAC 40). Results in [`docs/methodology.md`](docs/methodology.md), code in `scripts/allocation_methods_oos_test.py`.
 - **Risk management**: reading a professional risk report (marginal risk, tracking error, VaR, stress tests) and turning it into decisions, e.g. trimming the largest lines to lower HHI.
 - **Discipline under stress**: rules written in advance and followed during the November sell-off.
 - **Python & data**: pandas/NumPy analysis, formula-driven Excel built with openpyxl, a Streamlit dashboard, automated tests and CI.
@@ -57,6 +57,7 @@ pip install -r requirements.txt
 streamlit run app.py                 # dashboard
 python scripts/make_charts.py        # README charts
 python scripts/readme_snapshot.py    # numbers for the README "At a glance" table
+python scripts/allocation_methods_oos_test.py # allocation methods, in and out of sample
 python scripts/build_live_tracker.py # rebuild excel/03_Live_Tracker.xlsx from the CSV files
 pytest                               # tests
 ```
