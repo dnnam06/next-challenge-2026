@@ -9,7 +9,7 @@ Data it reads (all plain CSV, edit them on GitHub):
     data/portfolio/holdings.csv         one row per line held (+ a CASH row)
     data/portfolio/performance_log.csv  NextWise value and CAC 40 close at each update
     data/portfolio/transactions.csv     every executed order
-    data/prices/<TICKER>.csv            daily closes, used for the risk measures
+    data/portfolio/risk_aptimum.csv     APTimum risk reports, one block per report date
 """
 import hashlib
 from pathlib import Path
@@ -22,8 +22,7 @@ import streamlit as st
 ROOT = Path(__file__).parent
 DATA = ROOT / "data"
 BLUE, ORANGE = "#2a78d6", "#eb6834"      # portfolio, CAC 40
-RISK_FREE = 0.02                         # annual risk-free rate used in the Sharpe ratio
-START_VALUE = 50_945.71                  # €50,000 cash + free shares at grant value
+DAILY_FROM = "2026-11-04"                # first date with a value for every session
 
 st.set_page_config(page_title="Next Challenge Portfolio", page_icon="📈", layout="wide")
 
@@ -32,7 +31,7 @@ st.set_page_config(page_title="Next Challenge Portfolio", page_icon="📈", layo
 def data_version() -> str:
     """Fingerprint of the CSV files. The cached loaders take it as an argument, so new data is read at once."""
     digest = hashlib.md5()
-    for f in sorted(DATA.rglob("*.csv")):
+    for f in sorted((DATA / "portfolio").glob("*.csv")):
         digest.update(f.name.encode() + f.read_bytes())
     return digest.hexdigest()
 
@@ -65,54 +64,21 @@ def load_transactions(version: str) -> pd.DataFrame:
     return t.sort_values("date", ascending=False)
 
 
-@st.cache_data(max_entries=2)
-def load_prices(tickers: tuple, version: str) -> pd.DataFrame:
-    """Daily closes for the given tickers and the CAC 40, one column each."""
-    series = {}
-    for tk in tickers + ("CAC40",):
-        f = DATA / "prices" / f"{tk}.csv"
-        if f.exists():
-            s = pd.read_csv(f, parse_dates=["date"]).set_index("date")["close"]
-            series[tk] = s
-    return pd.DataFrame(series).sort_index().ffill()
-
-
 # ---------------------------------------------------------------- calculations
-def risk_measures(h: pd.DataFrame, prices: pd.DataFrame) -> pd.DataFrame:
-    """Pro-forma risk: today's weights applied to the historical daily returns."""
-    lines = h[h["ticker"] != "CASH"]
-    rets = prices.pct_change().dropna(how="all")
-    have = [t for t in lines["ticker"] if t in rets]
-    w = lines.set_index("ticker").loc[have, "weight"]          # cash earns 0
-    port = (rets[have].fillna(0) * w).sum(axis=1)
-    mkt = rets["CAC40"]
-
-    def stats(r):
-        vol = r.std() * np.sqrt(252)
-        ann = (1 + r).prod() ** (252 / len(r)) - 1
-        curve = (1 + r).cumprod()
-        mdd = (curve / curve.cummax() - 1).min()
-        return vol, (ann - RISK_FREE) / vol, mdd
-
-    pv, ps, pdd = stats(port)
-    mv, ms, mdd = stats(mkt)
-    beta = np.cov(port, mkt)[0, 1] / mkt.var()
-    var95 = -np.percentile(port, 5) * h["value"].sum()
-    w_all = h["weight"]
-    vols = rets[have].std() * np.sqrt(252)
-    div_ratio = (w * vols).sum() / pv
-    corr = rets[have].corr().values
-    avg_corr = corr[np.triu_indices_from(corr, 1)].mean()
-
+def realised_risk(p: pd.DataFrame) -> pd.DataFrame:
+    """Risk measured on the portfolio's own daily NextWise values, against the CAC 40."""
+    v = p.set_index("date")[["portfolio_value_eur", "cac40_close"]]
+    r = v[v.index >= DAILY_FROM].pct_change().dropna()      # every session is logged from this date
+    port, mkt = r["portfolio_value_eur"], r["cac40_close"]
+    vol = r.std() * np.sqrt(252)
+    drawdown = (v / v.cummax() - 1).min()
+    beta = port.cov(mkt) / mkt.var()
     rows = [
-        ("Volatility (annualised)", f"{pv:.1%}", f"{mv:.1%}"),
-        ("Sharpe ratio", f"{ps:.2f}", f"{ms:.2f}"),
+        ("Volatility (annualised)", f"{vol.iloc[0]:.1%}", f"{vol.iloc[1]:.1%}"),
         ("Beta vs CAC 40", f"{beta:.2f}", "1.00"),
-        ("Maximum drawdown", f"{pdd:.1%}", f"{mdd:.1%}"),
-        ("1-day VaR 95% (€)", f"€{var95:,.0f}", ""),
-        ("Diversification ratio", f"{div_ratio:.2f}", ""),
-        ("Average correlation between lines", f"{avg_corr:.2f}", ""),
-        ("HHI (concentration)", f"{(w_all ** 2).sum():.4f}", ""),
+        ("Correlation with the CAC 40", f"{port.corr(mkt):.2f}", ""),
+        ("Worst day", f"{port.min():.1%}", f"{mkt.min():.1%}"),
+        ("Maximum drawdown since the start", f"{drawdown.iloc[0]:.1%}", f"{drawdown.iloc[1]:.1%}"),
     ]
     return pd.DataFrame(rows, columns=["Measure", "Portfolio", "CAC 40"])
 
@@ -123,9 +89,10 @@ def rule_checks(h: pd.DataFrame) -> pd.DataFrame:
     over5 = lines.loc[lines["weight"] > 0.05, "weight"].sum()
     return pd.DataFrame(
         [
-            ("Largest line ≤ 10%", f"{largest:.1%}", "✅" if largest <= 0.10 else "❌"),
-            ("Sum of lines above 5% ≤ 40%", f"{over5:.1%}", "✅" if over5 <= 0.40 else "❌"),
-            ("Number of lines", f"{len(lines)}", "✅" if len(lines) >= 20 else "⚠️"),
+            ("Largest line ≤ 15% (individual limit)", f"{largest:.1%}", "✅" if largest <= 0.15 else "❌"),
+            ("At least 10 lines (individual limit)", f"{len(lines)}", "✅" if len(lines) >= 10 else "❌"),
+            ("Largest line ≤ 10% (UCITS 5/10/40)", f"{largest:.1%}", "✅" if largest <= 0.10 else "❌"),
+            ("Lines above 5%: total ≤ 40% (UCITS 5/10/40)", f"{over5:.1%}", "✅" if over5 <= 0.40 else "❌"),
         ],
         columns=["Rule", "Now", "OK"],
     )
@@ -158,7 +125,6 @@ version = data_version()
 h = load_holdings(version)
 perf = load_performance(version)
 tx = load_transactions(version)
-prices = load_prices(tuple(h.loc[h["ticker"] != "CASH", "ticker"]), version)
 cum = cumulative_table(perf)
 last = perf.iloc[-1]
 
@@ -197,7 +163,7 @@ with right:
         lambda v: f"color: {'#1f8a4c' if v > 0 else '#c0392b' if v < 0 else 'inherit'}"),
         width="stretch")
     st.caption("Cumulative, not annualised. “This week” compares with the last update of the previous week.")
-    st.subheader("Contest rules")
+    st.subheader("Concentration rules")
     st.dataframe(rule_checks(h), hide_index=True, width="stretch")
 
 tab_h, tab_t, tab_r, tab_a = st.tabs(["Holdings", "Transactions", "Risk measures", "Allocation"])
@@ -218,7 +184,7 @@ with tab_h:
             "gain_pct": st.column_config.NumberColumn("Gain / loss", format="percent"),
         },
     )
-    st.caption("Weight bar is scaled to the 10% contest limit. Free shares are counted at their grant value.")
+    st.caption("Weight bar is scaled to the 10% limit I apply (UCITS 5/10/40). Free shares are counted at their grant value.")
 
 with tab_t:
     st.dataframe(tx, hide_index=True, width="stretch", height=600,
@@ -230,6 +196,7 @@ with tab_r:
     apt_file = DATA / "portfolio" / "risk_aptimum.csv"
     if apt_file.exists():
         apt = pd.read_csv(apt_file)
+        history = apt[apt["id"].isin(["vol", "beta", "hhi", "neff", "dr"])].copy()
         # latest value of each measure; older reports stay in the file as history
         order = apt.drop_duplicates("id")["id"]
         apt = (apt.sort_values("report_date", kind="stable").groupby("id").tail(1)
@@ -253,11 +220,17 @@ with tab_r:
                    "is a change of method. The 14/12 figure (5.2%) counted each ETF as one line and is an outlier. "
                    "Benchmark = the contest's pooled composition of risky assets. "
                    "Realised beta is measured on the portfolio's own NextWise values against the CAC 40.")
-    with st.expander("Pro-forma estimate from historical prices (own calculation)"):
-        st.dataframe(risk_measures(h, prices), hide_index=True, width="stretch")
-        st.caption(f"Current weights applied to daily closes "
-                   f"{prices.index.min():%d/%m/%Y}–{prices.index.max():%d/%m/%Y}. Lines without price history "
-                   f"and cash earn 0, so this understates risk. Sharpe uses a {RISK_FREE:.0%} risk-free rate.")
+        st.subheader("How the main measures moved")
+        history["value"] = [fmt(v, f) for v, f in zip(history["portfolio"], history["format"])]
+        names = {"vol": "Volatility", "beta": "Beta", "hhi": "HHI", "neff": "Effective number of securities",
+                 "dr": "Diversification ratio"}
+        table = history.pivot(index="report_date", columns="id", values="value")[list(names)].rename(columns=names)
+        table.index = pd.to_datetime(table.index).strftime("%d/%m/%Y")
+        st.dataframe(table.rename_axis("Report"), width="stretch")
+    st.subheader("Realised risk (own calculation)")
+    st.dataframe(realised_risk(perf), hide_index=True, width="stretch")
+    st.caption(f"Measured on daily closes since {pd.Timestamp(DAILY_FROM):%d/%m/%Y}; the drawdown uses every logged value "
+               "since 05/10/2026. A short sample: read it as a cross-check of the report, not as a forecast.")
 
 with tab_a:
     a1, a2 = st.columns(2)

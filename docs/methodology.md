@@ -26,7 +26,7 @@ The strategy therefore targets **low volatility, low concentration and steady re
 
 | Rule | Threshold | Action |
 |---|---|---|
-| Maximum line | 10% (contest) · review at **9.8%** | Trim back to ~7–8% |
+| Maximum line | 15% for individual players in the contest FAQ; I apply 10% (UCITS 5/10/40) · review at **9.8%** | Trim back to ~7–8% |
 | Lines above 5% | Sum ≤ 40% (UCITS 5/10/40) | Trim the largest single stocks |
 | Number of lines | ≥ 20 | Replace, never just sell |
 | Profit-taking | Gain > 15% **and** weight > 6%, or price above the analyst consensus target | Sell about one third |
@@ -38,6 +38,8 @@ The strategy therefore targets **low volatility, low concentration and steady re
 1. A concrete reason (a rule, a result, a risk figure), not a feeling.
 2. The relevant information has been read (results, guidance, risk report).
 3. The destination of the money is decided before selling.
+
+The contest FAQ refers to 5/10/40 for clubs and to ≥ 10 securities, ≥ 4 sectors and ≤ 15% per line for individual players. The October score sheet still gave a point for "UCITS 5/10/40", so I follow the stricter rule.
 
 ## 4. Scenario table (checked every weekday morning)
 
@@ -54,7 +56,7 @@ Indicators are colour-coded green / amber / red in a short daily brief. A trigge
 ## 5. Risk monitoring
 
 - **Official source**: the APTimum market risk report provided by NextWise (ex-ante volatility, beta, VaR, tracking error, HHI, effective number of securities, marginal contribution to risk, historical stress scenarios). Its figures are stored in `data/portfolio/risk_aptimum.csv` and shown first in the dashboard.
-- **Own calculations**: realised beta and volatility from the daily NextWise values, and a pro-forma estimate from historical prices. These are cross-checks, not the reference.
+- **Own calculations**: realised volatility, beta and drawdown from the daily NextWise values, shown in the dashboard. They are cross-checks, not the reference.
 - **Marginal risk**: lines whose share of portfolio risk exceeds their weight (so far, financials) are the first candidates when risk must be reduced.
 
 ## 6. Records

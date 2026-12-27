@@ -156,8 +156,8 @@ rules=[
 ("UCITS: sum of lines above 5%","≤ 40%",f'=SUMIF({WR},">0.05")','<=0.40',"0.00%","5/10/40 (scored)"),
 ("Number of lines above 5%","info only",f'=COUNTIF({WR},">0.05")',None,"0","Information: the contest limit is the 40% sum above; more than 4 lines needs a check of that sum"),
 ("HHI (Σ weight²)","lower = better",f"=SUMPRODUCT({WR},{WR})",None,"0.0000","Contest metric, ETFs not looked through (APTimum look-through HHI is lower); 1/HHI ≈ effective number of lines"),
-("Effective number of lines (1/HHI)","higher = better","=IFERROR(1/C8,\"\")",None,"0.0","~17–18 for this portfolio"),
-("Cash weight","target ≈ 3–6%",f"=Holdings!L{R1+1}",None,"0.00%","Buffer for limit orders/rebalancing; too much cash dilutes returns"),
+("Effective number of lines (1/HHI)","higher = better","=IFERROR(1/C8,\"\")",None,"0.0","Each ETF counts as one line here"),
+("Cash weight","info only",f"=Holdings!L{R1+1}",None,"0.00%","Kept close to zero; the bond ETFs are the buffer"),
 ]
 for k,(a,lim,f,cond,fm,note) in enumerate(rules):
     r=k+2

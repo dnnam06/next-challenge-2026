@@ -16,9 +16,10 @@ Personal project for the **NextWise Next Challenge**, a student stock-market com
 | Ex-ante volatility (APTimum, 24/12) | **8.2%** | benchmark 11.7% |
 | Beta (APTimum, 24/12) | **0.56** | 1.00 |
 | HHI (APTimum, 24/12, every fund looked through) | **2.3%** | benchmark 1.4% |
+| Maximum drawdown since the start (logged closes) | **−4.3%** | CAC 40 −5.3% |
 | Covid-2020 stress scenario (APTimum, 24/12) | **−19.4%** | benchmark −30.9% |
 | Ranking (November, final) | Next Challenge 27th · Euronext Trading Game **5th** | |
-| Lines | 24 (17 stocks, 7 ETFs) | all contest rules met |
+| Lines | 24 (17 stocks, 7 ETFs) | all concentration limits met |
 
 **About HHI.** The report gave 3.7–3.8% on 30/11 and 18/12, then 2.3% from 21/12, after 26 orders that split the largest stock lines and spread the bond part over three funds. Not all of the drop is real: since 21/12 the report also looks through bond funds (30 effective names each), which it did not do before. Measured the same way on both dates, my own calculation gives **2.9% → 2.3%** with every fund looked through, and **3.8% → 2.8%** with bond funds counted as one line. The 14/12 report (5.2%) counted each ETF as one line and is an outlier. Details: `journal/2026-12-26.md`.
 
