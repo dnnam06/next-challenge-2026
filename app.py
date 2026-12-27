@@ -11,6 +11,7 @@ Data it reads (all plain CSV, edit them on GitHub):
     data/portfolio/transactions.csv     every executed order
     data/prices/<TICKER>.csv            daily closes, used for the risk measures
 """
+import hashlib
 from pathlib import Path
 
 import numpy as np
@@ -28,8 +29,16 @@ st.set_page_config(page_title="Next Challenge Portfolio", page_icon="📈", layo
 
 
 # ---------------------------------------------------------------- data loading
-@st.cache_data
-def load_holdings() -> pd.DataFrame:
+def data_version() -> str:
+    """Fingerprint of the CSV files. The cached loaders take it as an argument, so new data is read at once."""
+    digest = hashlib.md5()
+    for f in sorted(DATA.rglob("*.csv")):
+        digest.update(f.name.encode() + f.read_bytes())
+    return digest.hexdigest()
+
+
+@st.cache_data(max_entries=2)
+def load_holdings(version: str) -> pd.DataFrame:
     h = pd.read_csv(DATA / "portfolio" / "holdings.csv")
     h["value"] = h["shares"] * h["last_price"]
     h["cost"] = h["shares"] * h["avg_cost"]
@@ -39,8 +48,8 @@ def load_holdings() -> pd.DataFrame:
     return h
 
 
-@st.cache_data
-def load_performance() -> pd.DataFrame:
+@st.cache_data(max_entries=2)
+def load_performance(version: str) -> pd.DataFrame:
     p = pd.read_csv(DATA / "portfolio" / "performance_log.csv", parse_dates=["date"])
     p = p.sort_values("date").reset_index(drop=True)
     p["portfolio_base100"] = p["portfolio_value_eur"] / p["portfolio_value_eur"].iloc[0] * 100
@@ -48,16 +57,16 @@ def load_performance() -> pd.DataFrame:
     return p
 
 
-@st.cache_data
-def load_transactions() -> pd.DataFrame:
+@st.cache_data(max_entries=2)
+def load_transactions(version: str) -> pd.DataFrame:
     t = pd.read_csv(DATA / "portfolio" / "transactions.csv", parse_dates=["date"])
     t["ticker"] = t["ticker"].str.replace(".PA", "", regex=False)
     t["amount"] = t["quantity"] * t["price"]
     return t.sort_values("date", ascending=False)
 
 
-@st.cache_data
-def load_prices(tickers: tuple) -> pd.DataFrame:
+@st.cache_data(max_entries=2)
+def load_prices(tickers: tuple, version: str) -> pd.DataFrame:
     """Daily closes for the given tickers and the CAC 40, one column each."""
     series = {}
     for tk in tickers + ("CAC40",):
@@ -145,10 +154,11 @@ def cumulative_table(p: pd.DataFrame) -> pd.DataFrame:
 
 
 # ---------------------------------------------------------------- page
-h = load_holdings()
-perf = load_performance()
-tx = load_transactions()
-prices = load_prices(tuple(h.loc[h["ticker"] != "CASH", "ticker"]))
+version = data_version()
+h = load_holdings(version)
+perf = load_performance(version)
+tx = load_transactions(version)
+prices = load_prices(tuple(h.loc[h["ticker"] != "CASH", "ticker"]), version)
 cum = cumulative_table(perf)
 last = perf.iloc[-1]
 
